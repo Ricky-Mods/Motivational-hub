@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Motivational Hub | Ignite Your Vision</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<!-- FontAwesome for Social Media Logos -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
   /* ================= CSS STYLES ================= */
   :root {
@@ -89,7 +91,6 @@
   .reaction-btn:hover { background: #e2e8f0; transform: scale(1.05); }
   .reaction-btn:active { transform: scale(0.95); }
 
-  /* Styling for the specific reaction the user chose */
   .reaction-btn.active-reaction {
     background: var(--primary);
     color: white;
@@ -102,7 +103,22 @@
     font-weight: 700; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; gap: 5px;
   }
   .comment-toggle:hover { text-decoration: underline; }
-  
+
+  /* --- Sharing Bar --- */
+  .share-bar {
+    display: flex; gap: 10px; margin-top: 15px; padding-top: 15px; border-top: 1px dashed #e2e8f0; align-items: center;
+  }
+  .share-label { font-size: 0.85rem; color: var(--text-light); font-weight: 600; margin-right: auto; }
+  .share-btn {
+    display: flex; align-items: center; justify-content: center; width: 34px; height: 34px;
+    border-radius: 50%; color: white; font-size: 1rem; text-decoration: none; transition: 0.2s;
+  }
+  .share-btn:hover { transform: scale(1.15) translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+  .share-wa { background: #25D366; }
+  .share-tw { background: #000000; } /* Black background for Twitter */
+  .share-tg { background: #0088cc; }
+  .share-sms { background: #ef4444; }
+
   .comments-section { 
     display: none; flex-direction: column; gap: 10px; background: #f8fafc; 
     padding: 15px; border-radius: 10px; margin-top: 15px; border: 1px solid #e2e8f0;
@@ -298,7 +314,6 @@
         </div>
         <button class="btn" onclick="addQuote()">Publish to Website</button>
         
-        <!-- RESET BUTTON ADDED HERE -->
         <button class="btn btn-danger" onclick="resetAllReactions()" style="margin-top: 20px;">⚠️ Reset All Reactions to 0</button>
         
         <button class="btn btn-danger" onclick="logoutAdmin()">Log Out</button>
@@ -565,7 +580,7 @@
     onSnapshot(q, (snapshot) => {
       quotes = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       
-      // 🔥 THE FIX: Removed ID sort so newest quotes stay at the top!
+      // Removed ID sort so newest quotes stay at the top!
 
       // Refresh the UI based on the active page
       if (document.getElementById('page-home').classList.contains('active')) {
@@ -635,6 +650,29 @@
       commentsHTML = `<p style="font-size: 0.8rem; color: #94a3b8; text-align: center; margin: 0;">No comments yet. Be the first!</p>`;
     }
 
+    // Generate Sharing HTML
+    const quoteUrl = window.location.origin + window.location.pathname;
+    const shareText = `"${quote.text}" by ${quote.author} - Read more at Motivational Hub:`;
+    
+    // Using HTTPS for all links to prevent ERR_UNKNOWN_URL_SCHEME
+    const shareHTML = `
+      <div class="share-bar">
+        <span class="share-label">Share:</span>
+        <a href="https://wa.me/?text=${encodeURIComponent(shareText + ' ' + quoteUrl)}" target="_blank" class="share-btn share-wa" title="Share on WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+        <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(quoteUrl)}" target="_blank" class="share-btn share-tw" title="Share on Twitter">
+          <i class="fa-brands fa-twitter"></i>
+        </a>
+        <a href="https://t.me/share/url?url=${encodeURIComponent(quoteUrl)}&text=${encodeURIComponent(shareText)}" target="_blank" class="share-btn share-tg" title="Share on Telegram">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+        <a href="sms:?&body=${encodeURIComponent(shareText + ' ' + quoteUrl)}" class="share-btn share-sms" title="Share via SMS">
+          <i class="fa-solid fa-comment-sms"></i>
+        </a>
+      </div>
+    `;
+
     return `
       <div class="quote-category">${quote.category}</div>
       <div class="quote-text">"${quote.text}"</div>
@@ -646,6 +684,8 @@
           💬 Comments (${quote.comments ? quote.comments.length : 0})
         </button>
       </div>
+
+      ${shareHTML}
       
       <div class="comments-section" id="comments-${quote.id}">
         <div class="comment-list">
@@ -677,7 +717,7 @@
   function generateQOTD() {
     if(quotes.length === 0) return;
     
-    // 🔥 THE FIX: Create a copy and sort by ID so the daily quote NEVER shuffles
+    // Create a copy and sort by ID so the daily quote NEVER shuffles
     const stableQuotes = [...quotes].sort((a, b) => {
       if (a.id < b.id) return -1;
       if (a.id > b.id) return 1;
@@ -778,10 +818,16 @@
           comments: arrayUnion(text)
         });
         input.value = ''; // clear input
-        // UI updates automatically via onSnapshot
-        document.getElementById('comments-' + id).style.display = 'flex';
+        
+        // Wait for Firebase to update the UI, then re-open the comment section
+        setTimeout(() => {
+          const section = document.getElementById('comments-' + id);
+          if (section) section.style.display = 'flex';
+        }, 500);
+        
       } catch (e) {
         console.error("Error adding comment: ", e);
+        alert("Failed to post comment. Check your connection.");
       }
     }
   }
@@ -858,8 +904,10 @@
           await updateDoc(docRef, {
             reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 }
           });
+          // Clear local storage memory so you can react again
+          localStorage.removeItem('reacted_' + quote.id);
         }
-        alert('All reactions have been reset to 0!');
+        alert('All reactions and local memories have been reset to 0!');
       } catch (e) {
         console.error("Error resetting reactions: ", e);
         alert("Failed to reset. Check your internet connection.");
@@ -906,4 +954,4 @@
 
 </script>
 </body>
-  </html>
+      </html>
