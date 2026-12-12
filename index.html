@@ -90,6 +90,10 @@
   }
   .reaction-btn:hover:not(.locked-reaction) { background: #e2e8f0; transform: scale(1.05); }
   .reaction-btn:active:not(.locked-reaction) { transform: scale(0.95); }
+  
+  /* Locked state for reactions you already clicked */
+  .reaction-btn.locked-reaction { opacity: 0.5; cursor: not-allowed; }
+  .reaction-btn.active-reaction { opacity: 1; }
 
   .reaction-btn.active-reaction {
     background: var(--primary);
@@ -281,7 +285,7 @@
       
       <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0;">
       
-      <p>Or send an email to: <br> <b>derrickolego@gmail.com</b></p>
+      <p>Or send an email to: <br> <b>hello@motivationalhub.com</b></p>
     </div>
   </section>
 
@@ -364,7 +368,7 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // Default quotes
+  // Default quotes with balanced, powerful vocabulary
   const defaultQuotes = [
     { text: "Your resilient spirit is the true catalyst for a massive transformation. Do not let temporary setbacks blind your clear vision. Instead, build your dreams with unwavering tenacity and create a legacy that outshines average living.", author: "Ricky", category: "Inspiration" },
     { text: "The journey of a thousand miles begins with one courageous step. Do not let the unknown paralyze you, for the path will reveal itself as you walk. Trust your intuition, learn from your failures, and never be intimidated by the distance ahead.", author: "Lao Tzu", category: "Wise Saying" },
@@ -555,18 +559,17 @@
 
   // 1. DATABASE VARIABLES
   const quotesCollection = collection(db, "quotes");
-  let quotes = []; // This will hold the currently loaded quotes
-  let currentLimit = 20; // Starts by loading 20 quotes
-  let unsubscribe = null; // To manage the real-time listener
-  let allQuotesAdmin = []; // Holds all quotes for the Admin panel
-  let allQuotesQOTD = []; // Holds quotes for Quote of the Day
+  let quotes = []; 
+  let currentLimit = 20; 
+  let unsubscribe = null; 
+  let allQuotesAdmin = []; 
+  let allQuotesQOTD = []; 
 
   // 2. CHECK IF DATABASE IS EMPTY AND SEED IT
   async function seedDatabase() {
     const q = query(quotesCollection);
     const snapshot = await getDocs(q);
     
-    // If there are no documents in the database, upload the default quotes
     if (snapshot.empty) {
       console.log("Seeding database with default quotes...");
       for (const quote of defaultQuotes) {
@@ -574,7 +577,7 @@
           text: quote.text,
           author: quote.author,
           category: quote.category,
-          reactions: { "👍": 0 }, // Only Thumbs Up
+          reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 },
           comments: [],
           timestamp: Date.now()
         });
@@ -585,24 +588,22 @@
 
   // 3. REAL-TIME LISTENER (With Pagination Limit)
   function listenToDatabase() {
-    if (unsubscribe) unsubscribe(); // Detach old listener
+    if (unsubscribe) unsubscribe(); 
 
     const q = query(quotesCollection, orderBy("timestamp", "desc"), limit(currentLimit));
     
     unsubscribe = onSnapshot(q, (snapshot) => {
       quotes = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       
-      // Show or hide the Load More button
       const loadMoreBtn = document.getElementById('load-more-container');
       if (loadMoreBtn) {
         if (snapshot.size < currentLimit || snapshot.size < 20) {
-           loadMoreBtn.style.display = 'none'; // Reached the end
+           loadMoreBtn.style.display = 'none'; 
         } else {
-           loadMoreBtn.style.display = 'block'; // More available
+           loadMoreBtn.style.display = 'block'; 
         }
       }
 
-      // Refresh UI
       if (document.getElementById('page-home').classList.contains('active')) {
         renderHomeQuotes();
       }
@@ -620,22 +621,19 @@
     listenToDatabase();
   }
 
-  // 5. FETCH ALL QUOTES FOR ADMIN & QOTD (So they aren't affected by the limit)
+  // 5. FETCH ALL QUOTES FOR ADMIN & QOTD
   async function fetchFullDatabaseForAdminAndQOTD() {
     const q = query(quotesCollection, orderBy("timestamp", "desc"));
     const snapshot = await getDocs(q);
     
-    // For Admin panel
     allQuotesAdmin = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     if (document.getElementById('page-admin').classList.contains('active')) {
       updateAdminView();
     }
 
-    // For Quote of the Day (Fetch top 200 to prevent crash on huge databases)
     const qotdSnapshot = await getDocs(query(quotesCollection, orderBy("timestamp", "desc"), limit(200)));
     allQuotesQOTD = qotdSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
     
-    // Strictly sort by ID to never shuffle
     allQuotesQOTD.sort((a, b) => {
       if (a.id < b.id) return -1;
       if (a.id > b.id) return 1;
@@ -663,11 +661,11 @@
       generateQOTD();
     }
     if (pageId === 'quotes') {
-      listenToDatabase(); // Trigger render
+      listenToDatabase(); 
       filterQuotes('All', document.querySelector('.filter-btn'));
     }
     if (pageId === 'admin') {
-      fetchFullDatabaseForAdminAndQOTD(); // Fetch full list for admin
+      fetchFullDatabaseForAdminAndQOTD(); 
     }
     
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -675,21 +673,25 @@
 
   // 7. Helper function to generate the Quote Card HTML
   function createQuoteCardHTML(quote) {
-    // We only look at the 👍 count now, ignoring any old emojis in the database
-    const safeReactions = quote.reactions || {};
-    const thumbsUpCount = safeReactions["👍"] || 0;
+    const safeReactions = quote.reactions || { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 };
     
     const userReaction = localStorage.getItem('reacted_' + quote.id);
-    const isActive = userReaction === "👍" ? 'active-reaction' : '';
     
-    // Only render the thumbs up button
-    const reactionsHTML = `
-      <button class="reaction-btn ${isActive}" onclick="handleReaction('${quote.id}', '👍')">
-        👍 <span>${thumbsUpCount}</span>
-      </button>
-    `;
+    const reactionsHTML = Object.entries(safeReactions).map(([emoji, count]) => {
+      const isActive = userReaction === emoji ? 'active-reaction' : '';
+      // If they have reacted to this quote, lock all other buttons
+      const isLocked = userReaction && userReaction !== emoji ? 'locked-reaction' : '';
+      
+      // Ensure we NEVER show a negative number, even if the database glitches
+      const displayCount = Math.max(0, count);
+      
+      return `
+        <button class="reaction-btn ${isActive} ${isLocked}" onclick="handleReaction('${quote.id}', '${emoji}')">
+          ${emoji} <span>${displayCount}</span>
+        </button>
+      `;
+    }).join('');
 
-    // Generate comments HTML
     let commentsHTML = '';
     if (quote.comments && quote.comments.length > 0) {
       commentsHTML = quote.comments.map(c => `<div class="single-comment">${c}</div>`).join('');
@@ -697,7 +699,6 @@
       commentsHTML = `<p style="font-size: 0.8rem; color: #94a3b8; text-align: center; margin: 0;">No comments yet. Be the first!</p>`;
     }
 
-    // Generate Sharing HTML
     const quoteUrl = window.location.origin + window.location.pathname;
     const shareText = `"${quote.text}" by ${quote.author} - Read more at Motivational Hub:`;
     
@@ -750,7 +751,6 @@
     const container = document.getElementById('home-quotes-container');
     container.innerHTML = ''; 
     
-    // Show top 3
     quotes.slice(0, 3).forEach(quote => {
       const card = document.createElement('div');
       card.className = 'quote-card';
@@ -763,16 +763,13 @@
   function generateQOTD() {
     if(allQuotesQOTD.length === 0) return;
     
-    // Get today's date as a string
     const todayStr = new Date().toDateString();
     
-    // Create a stable number from the date
     let hash = 0;
     for (let i = 0; i < todayStr.length; i++) {
       hash = todayStr.charCodeAt(i) + ((hash << 5) - hash);
     }
     
-    // Pick the quote based on the daily hash
     const dailyIndex = Math.abs(hash) % allQuotesQOTD.length;
     
     const q = allQuotesQOTD[dailyIndex];
@@ -803,7 +800,7 @@
     });
   }
 
-  // 11. Reaction Logic (Only thumbs up, 1 per user)
+  // 11. Reaction Logic (Saves to Cloud, 1 per user, locked during save)
   async function handleReaction(id, emoji) {
     const previousEmoji = localStorage.getItem('reacted_' + id);
     
@@ -812,19 +809,35 @@
       return;
     }
 
+    // Disable all buttons inside this specific quote card to prevent rapid clicking
+    const quoteCard = document.getElementById('comments-' + id)?.closest('.quote-card');
+    if (quoteCard) {
+      const buttons = quoteCard.querySelectorAll('.reaction-btn');
+      buttons.forEach(btn => btn.disabled = true);
+    }
+
     const docRef = doc(db, "quotes", id);
     try {
-      // We only increment the thumbs up now
-      await updateDoc(docRef, {
-        "reactions.👍": increment(1)
-      });
+      let updates = {};
       
-      // Save to local storage so they can't double count
+      if (previousEmoji) {
+        updates[`reactions.${previousEmoji}`] = increment(-1);
+      }
+      
+      updates[`reactions.${emoji}`] = increment(1);
+
+      await updateDoc(docRef, updates);
+      
       localStorage.setItem('reacted_' + id, emoji);
       
-      // The UI updates automatically via onSnapshot
     } catch (e) {
       console.error("Error updating reaction: ", e);
+    } finally {
+      // Re-enable buttons after the database finishes saving
+      if (quoteCard) {
+        const buttons = quoteCard.querySelectorAll('.reaction-btn');
+        buttons.forEach(btn => btn.disabled = false);
+      }
     }
   }
 
@@ -848,9 +861,8 @@
         await updateDoc(docRef, {
           comments: arrayUnion(text)
         });
-        input.value = ''; // clear input
+        input.value = ''; 
         
-        // Wait for Firebase to update the UI, then re-open the comment section
         setTimeout(() => {
           const section = document.getElementById('comments-' + id);
           if (section) section.style.display = 'flex';
@@ -867,11 +879,10 @@
   function loginAdmin() {
     const pass = document.getElementById('admin-password').value;
     
-    // 🔒 YOUR SECURE PASSWORD
     if (pass === 'Ricky12345.html') { 
       document.getElementById('admin-login-view').style.display = 'none';
       document.getElementById('admin-dashboard-view').style.display = 'block';
-      fetchFullDatabaseForAdminAndQOTD(); // Make sure admin sees all
+      fetchFullDatabaseForAdminAndQOTD(); 
     } else {
       alert('Access denied. Incorrect password.');
     }
@@ -899,7 +910,7 @@
         text: text,
         author: author,
         category: category,
-        reactions: { "👍": 0 }, // Only Thumbs Up
+        reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 },
         comments: [],
         timestamp: Date.now()
       });
@@ -908,7 +919,7 @@
       document.getElementById('new-quote-author').value = '';
 
       alert('Quote published successfully! It is now live on the website for everyone.');
-      fetchFullDatabaseForAdminAndQOTD(); // Refresh admin list
+      fetchFullDatabaseForAdminAndQOTD(); 
     } catch (e) {
       console.error("Error adding quote: ", e);
       alert("Failed to publish. Check your internet connection.");
@@ -920,7 +931,7 @@
     if(confirm('Are you sure you want to delete this quote permanently?')) {
       try {
         await deleteDoc(doc(db, "quotes", id));
-        fetchFullDatabaseForAdminAndQOTD(); // Refresh admin list
+        fetchFullDatabaseForAdminAndQOTD(); 
       } catch (e) {
         console.error("Error deleting quote: ", e);
       }
@@ -934,9 +945,8 @@
         for (const quote of allQuotesAdmin) {
           const docRef = doc(db, "quotes", quote.id);
           await updateDoc(docRef, {
-            reactions: { "👍": 0 } // Reset to just thumbs up 0
+            reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 }
           });
-          // Clear local storage memory so you can react again
           localStorage.removeItem('reacted_' + quote.id);
         }
         alert('All reactions and local memories have been reset to 0!');
@@ -978,7 +988,7 @@
   window.toggleComments = toggleComments;
   window.addComment = addComment;
   window.filterQuotes = filterQuotes;
-  window.loadMoreQuotes = loadMoreQuotes; // Expose Load More
+  window.loadMoreQuotes = loadMoreQuotes; 
   window.loginAdmin = loginAdmin;
   window.logoutAdmin = logoutAdmin;
   window.addQuote = addQuote;
