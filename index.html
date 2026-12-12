@@ -232,6 +232,11 @@
     <div class="quotes-grid" id="library-quotes-container">
       <!-- Filtered quotes will be injected here -->
     </div>
+    
+    <!-- LOAD MORE BUTTON -->
+    <div id="load-more-container" style="text-align: center; margin-top: 30px; display: none;">
+      <button class="btn" onclick="loadMoreQuotes()" style="width: auto; padding: 12px 30px; background: var(--white); color: var(--primary); border: 2px solid var(--primary);">Load More Quotes</button>
+    </div>
   </section>
 
   <!-- ================= BLOG PAGE ================= -->
@@ -276,7 +281,7 @@
       
       <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0;">
       
-      <p>Or send an email to: <br> <b>derrickolego@gmail.com</b></p>
+      <p>Or send an email to: <br> <b>hello@motivationalhub.com</b></p>
     </div>
   </section>
 
@@ -342,7 +347,7 @@
 <!-- ================= FIREBASE & JAVASCRIPT LOGIC ================= -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, increment, arrayUnion, getDocs } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+  import { getFirestore, collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot, query, orderBy, increment, arrayUnion, getDocs, limit } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
   // Your Firebase Configuration
   const firebaseConfig = {
@@ -550,7 +555,11 @@
 
   // 1. DATABASE VARIABLES
   const quotesCollection = collection(db, "quotes");
-  let quotes = []; // This will hold the live data from Firebase
+  let quotes = []; // This will hold the currently loaded quotes
+  let currentLimit = 20; // Starts by loading 20 quotes
+  let unsubscribe = null; // To manage the real-time listener
+  let allQuotesAdmin = []; // Holds all quotes for the Admin panel
+  let allQuotesQOTD = []; // Holds quotes for Quote of the Day
 
   // 2. CHECK IF DATABASE IS EMPTY AND SEED IT
   async function seedDatabase() {
@@ -574,35 +583,74 @@
     }
   }
 
-  // 3. REAL-TIME LISTENER (Updates UI automatically when DB changes)
+  // 3. REAL-TIME LISTENER (With Pagination Limit)
   function listenToDatabase() {
-    const q = query(quotesCollection, orderBy("timestamp", "desc"));
-    onSnapshot(q, (snapshot) => {
+    if (unsubscribe) unsubscribe(); // Detach old listener
+
+    const q = query(quotesCollection, orderBy("timestamp", "desc"), limit(currentLimit));
+    
+    unsubscribe = onSnapshot(q, (snapshot) => {
       quotes = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       
-      // Removed ID sort so newest quotes stay at the top!
+      // Show or hide the Load More button
+      const loadMoreBtn = document.getElementById('load-more-container');
+      if (loadMoreBtn) {
+        if (snapshot.size < currentLimit || snapshot.size < 20) {
+           loadMoreBtn.style.display = 'none'; // Reached the end
+        } else {
+           loadMoreBtn.style.display = 'block'; // More available
+        }
+      }
 
-      // Refresh the UI based on the active page
+      // Refresh UI
       if (document.getElementById('page-home').classList.contains('active')) {
         renderHomeQuotes();
-        generateQOTD();
       }
       if (document.getElementById('page-quotes').classList.contains('active')) {
         const activeBtn = document.querySelector('.filter-btn.active');
         const category = activeBtn ? activeBtn.innerText.replace('s', '').trim() : 'All';
         filterQuotes(category === 'Inspiration' ? 'Inspiration' : category, activeBtn);
       }
-      if (document.getElementById('page-admin').classList.contains('active')) {
-        updateAdminView();
-      }
     });
   }
 
-  // Initialize Database on load
+  // 4. LOAD MORE FUNCTION
+  function loadMoreQuotes() {
+    currentLimit += 20;
+    listenToDatabase();
+  }
+
+  // 5. FETCH ALL QUOTES FOR ADMIN & QOTD (So they aren't affected by the limit)
+  async function fetchFullDatabaseForAdminAndQOTD() {
+    const q = query(quotesCollection, orderBy("timestamp", "desc"));
+    const snapshot = await getDocs(q);
+    
+    // For Admin panel
+    allQuotesAdmin = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    if (document.getElementById('page-admin').classList.contains('active')) {
+      updateAdminView();
+    }
+
+    // For Quote of the Day (Fetch top 200 to prevent crash on huge databases)
+    const qotdSnapshot = await getDocs(query(quotesCollection, orderBy("timestamp", "desc"), limit(200)));
+    allQuotesQOTD = qotdSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    
+    // Strictly sort by ID to never shuffle
+    allQuotesQOTD.sort((a, b) => {
+      if (a.id < b.id) return -1;
+      if (a.id > b.id) return 1;
+      return 0;
+    });
+    
+    generateQOTD();
+  }
+
+  // Initialize
   seedDatabase();
   listenToDatabase();
+  fetchFullDatabaseForAdminAndQOTD();
 
-  // 4. Navigation System
+  // 6. Navigation System
   function navigate(pageId) {
     document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
     document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
@@ -615,16 +663,17 @@
       generateQOTD();
     }
     if (pageId === 'quotes') {
+      listenToDatabase(); // Trigger render
       filterQuotes('All', document.querySelector('.filter-btn'));
     }
     if (pageId === 'admin') {
-      updateAdminView();
+      fetchFullDatabaseForAdminAndQOTD(); // Fetch full list for admin
     }
     
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // 5. Helper function to generate the Quote Card HTML
+  // 7. Helper function to generate the Quote Card HTML
   function createQuoteCardHTML(quote) {
     const safeReactions = quote.reactions || { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 };
     
@@ -654,7 +703,6 @@
     const quoteUrl = window.location.origin + window.location.pathname;
     const shareText = `"${quote.text}" by ${quote.author} - Read more at Motivational Hub:`;
     
-    // Using HTTPS for all links to prevent ERR_UNKNOWN_URL_SCHEME
     const shareHTML = `
       <div class="share-bar">
         <span class="share-label">Share:</span>
@@ -699,7 +747,7 @@
     `;
   }
 
-  // 6. Render Home Quotes
+  // 8. Render Home Quotes
   function renderHomeQuotes() {
     const container = document.getElementById('home-quotes-container');
     container.innerHTML = ''; 
@@ -713,16 +761,9 @@
     });
   }
 
-  // 7. Generate Quote of the Day (Stable Version)
+  // 9. Generate Quote of the Day
   function generateQOTD() {
-    if(quotes.length === 0) return;
-    
-    // Create a copy and sort by ID so the daily quote NEVER shuffles
-    const stableQuotes = [...quotes].sort((a, b) => {
-      if (a.id < b.id) return -1;
-      if (a.id > b.id) return 1;
-      return 0;
-    });
+    if(allQuotesQOTD.length === 0) return;
     
     // Get today's date as a string
     const todayStr = new Date().toDateString();
@@ -734,14 +775,14 @@
     }
     
     // Pick the quote based on the daily hash
-    const dailyIndex = Math.abs(hash) % stableQuotes.length;
+    const dailyIndex = Math.abs(hash) % allQuotesQOTD.length;
     
-    const q = stableQuotes[dailyIndex];
+    const q = allQuotesQOTD[dailyIndex];
     document.getElementById('qotd-text').innerText = '"' + q.text + '"';
     document.getElementById('qotd-author').innerText = 'by ' + q.author;
   }
 
-  // 8. Filter Quotes
+  // 10. Filter Quotes
   function filterQuotes(category, btn) {
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     if(btn) btn.classList.add('active');
@@ -764,7 +805,7 @@
     });
   }
 
-  // 9. Reaction Logic (Saves to Cloud, 1 per user, allow changing)
+  // 11. Reaction Logic (Saves to Cloud, 1 per user, allow changing)
   async function handleReaction(id, emoji) {
     const previousEmoji = localStorage.getItem('reacted_' + id);
     
@@ -797,7 +838,7 @@
     }
   }
 
-  // 10. Comment Logic
+  // 12. Comment Logic
   function toggleComments(id) {
     const section = document.getElementById('comments-' + id);
     if (section.style.display === 'flex') {
@@ -832,7 +873,7 @@
     }
   }
 
-  // 11. Admin Login Logic
+  // 13. Admin Login Logic
   function loginAdmin() {
     const pass = document.getElementById('admin-password').value;
     
@@ -840,7 +881,7 @@
     if (pass === 'Ricky12345.html') { 
       document.getElementById('admin-login-view').style.display = 'none';
       document.getElementById('admin-dashboard-view').style.display = 'block';
-      updateAdminView();
+      fetchFullDatabaseForAdminAndQOTD(); // Make sure admin sees all
     } else {
       alert('Access denied. Incorrect password.');
     }
@@ -852,7 +893,7 @@
     document.getElementById('admin-dashboard-view').style.display = 'none';
   }
 
-  // 12. Admin Add Quote (Saves to Cloud)
+  // 14. Admin Add Quote (Saves to Cloud)
   async function addQuote() {
     const text = document.getElementById('new-quote-text').value;
     const author = document.getElementById('new-quote-author').value;
@@ -877,29 +918,30 @@
       document.getElementById('new-quote-author').value = '';
 
       alert('Quote published successfully! It is now live on the website for everyone.');
+      fetchFullDatabaseForAdminAndQOTD(); // Refresh admin list
     } catch (e) {
       console.error("Error adding quote: ", e);
       alert("Failed to publish. Check your internet connection.");
     }
   }
 
-  // 13. Admin Delete Quote (Deletes from Cloud)
+  // 15. Admin Delete Quote (Deletes from Cloud)
   async function deleteQuote(id) {
     if(confirm('Are you sure you want to delete this quote permanently?')) {
       try {
         await deleteDoc(doc(db, "quotes", id));
-        // UI updates automatically
+        fetchFullDatabaseForAdminAndQOTD(); // Refresh admin list
       } catch (e) {
         console.error("Error deleting quote: ", e);
       }
     }
   }
 
-  // 13.5 Reset All Reactions (One-time fix for old test data)
+  // 16. Reset All Reactions
   async function resetAllReactions() {
     if(confirm('Are you sure you want to reset all reaction counts to 0? This is perfect for clearing old test data.')) {
       try {
-        for (const quote of quotes) {
+        for (const quote of allQuotesAdmin) {
           const docRef = doc(db, "quotes", quote.id);
           await updateDoc(docRef, {
             reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 }
@@ -915,17 +957,17 @@
     }
   }
 
-  // 14. Update Admin Dashboard List
+  // 17. Update Admin Dashboard List
   function updateAdminView() {
     const list = document.getElementById('admin-quotes-list');
     list.innerHTML = '';
     
-    if (quotes.length === 0) {
+    if (allQuotesAdmin.length === 0) {
       list.innerHTML = '<p>No quotes available.</p>';
       return;
     }
 
-    quotes.forEach((quote) => {
+    allQuotesAdmin.forEach((quote) => {
       const item = document.createElement('div');
       item.style.cssText = "border-bottom: 1px solid #e2e8f0; padding: 15px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;";
       item.innerHTML = `
@@ -946,6 +988,7 @@
   window.toggleComments = toggleComments;
   window.addComment = addComment;
   window.filterQuotes = filterQuotes;
+  window.loadMoreQuotes = loadMoreQuotes; // Expose Load More
   window.loginAdmin = loginAdmin;
   window.logoutAdmin = logoutAdmin;
   window.addQuote = addQuote;
@@ -954,4 +997,4 @@
 
 </script>
 </body>
-      </html>
+        </html>
