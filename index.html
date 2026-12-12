@@ -88,8 +88,8 @@
     border-radius: 20px; padding: 5px 12px; color: var(--text); font-size: 0.9rem; 
     cursor: pointer; transition: 0.2s; font-weight: 600;
   }
-  .reaction-btn:hover { background: #e2e8f0; transform: scale(1.05); }
-  .reaction-btn:active { transform: scale(0.95); }
+  .reaction-btn:hover:not(.locked-reaction) { background: #e2e8f0; transform: scale(1.05); }
+  .reaction-btn:active:not(.locked-reaction) { transform: scale(0.95); }
 
   .reaction-btn.active-reaction {
     background: var(--primary);
@@ -364,7 +364,7 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
 
-  // Default quotes with balanced, powerful vocabulary
+  // Default quotes
   const defaultQuotes = [
     { text: "Your resilient spirit is the true catalyst for a massive transformation. Do not let temporary setbacks blind your clear vision. Instead, build your dreams with unwavering tenacity and create a legacy that outshines average living.", author: "Ricky", category: "Inspiration" },
     { text: "The journey of a thousand miles begins with one courageous step. Do not let the unknown paralyze you, for the path will reveal itself as you walk. Trust your intuition, learn from your failures, and never be intimidated by the distance ahead.", author: "Lao Tzu", category: "Wise Saying" },
@@ -574,7 +574,7 @@
           text: quote.text,
           author: quote.author,
           category: quote.category,
-          reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 },
+          reactions: { "👍": 0 }, // Only Thumbs Up
           comments: [],
           timestamp: Date.now()
         });
@@ -675,21 +675,19 @@
 
   // 7. Helper function to generate the Quote Card HTML
   function createQuoteCardHTML(quote) {
-    const safeReactions = quote.reactions || { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 };
+    // We only look at the 👍 count now, ignoring any old emojis in the database
+    const safeReactions = quote.reactions || {};
+    const thumbsUpCount = safeReactions["👍"] || 0;
     
-    // Check if the current user has already reacted to this quote
     const userReaction = localStorage.getItem('reacted_' + quote.id);
+    const isActive = userReaction === "👍" ? 'active-reaction' : '';
     
-    // Generate reaction buttons
-   // Only show the Thumbs Up button
-const thumbsUpCount = safeReactions["👍"] || 0;
-const isActive = userReaction === "👍" ? 'active-reaction' : '';
-const reactionsHTML = `
-  <button class="reaction-btn ${isActive}" onclick="handleReaction('${quote.id}', '👍')">
-    👍 <span>${thumbsUpCount}</span>
-  </button>
-`;
-    }).join('');
+    // Only render the thumbs up button
+    const reactionsHTML = `
+      <button class="reaction-btn ${isActive}" onclick="handleReaction('${quote.id}', '👍')">
+        👍 <span>${thumbsUpCount}</span>
+      </button>
+    `;
 
     // Generate comments HTML
     let commentsHTML = '';
@@ -805,7 +803,7 @@ const reactionsHTML = `
     });
   }
 
-  // 11. Reaction Logic (Saves to Cloud, 1 per user, allow changing)
+  // 11. Reaction Logic (Only thumbs up, 1 per user)
   async function handleReaction(id, emoji) {
     const previousEmoji = localStorage.getItem('reacted_' + id);
     
@@ -816,18 +814,10 @@ const reactionsHTML = `
 
     const docRef = doc(db, "quotes", id);
     try {
-      let updates = {};
-      
-      // If they had a previous reaction, remove it (-1)
-      if (previousEmoji) {
-        updates[`reactions.${previousEmoji}`] = increment(-1);
-      }
-      
-      // Add the new reaction (+1)
-      updates[`reactions.${emoji}`] = increment(1);
-
-      // Save to Firebase
-      await updateDoc(docRef, updates);
+      // We only increment the thumbs up now
+      await updateDoc(docRef, {
+        "reactions.👍": increment(1)
+      });
       
       // Save to local storage so they can't double count
       localStorage.setItem('reacted_' + id, emoji);
@@ -909,7 +899,7 @@ const reactionsHTML = `
         text: text,
         author: author,
         category: category,
-        reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 },
+        reactions: { "👍": 0 }, // Only Thumbs Up
         comments: [],
         timestamp: Date.now()
       });
@@ -944,7 +934,7 @@ const reactionsHTML = `
         for (const quote of allQuotesAdmin) {
           const docRef = doc(db, "quotes", quote.id);
           await updateDoc(docRef, {
-            reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 }
+            reactions: { "👍": 0 } // Reset to just thumbs up 0
           });
           // Clear local storage memory so you can react again
           localStorage.removeItem('reacted_' + quote.id);
