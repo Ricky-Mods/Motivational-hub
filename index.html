@@ -565,8 +565,7 @@
     onSnapshot(q, (snapshot) => {
       quotes = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       
-      // 🔥 THE FIX: Permanently sort the list by ID so it NEVER shuffles on refresh
-      quotes.sort((a, b) => a.id.localeCompare(b.id)); 
+      // 🔥 THE FIX: Removed ID sort so newest quotes stay at the top!
 
       // Refresh the UI based on the active page
       if (document.getElementById('page-home').classList.contains('active')) {
@@ -678,7 +677,14 @@
   function generateQOTD() {
     if(quotes.length === 0) return;
     
-    // Get today's date as a string (e.g., "Sat Dec 12 2026")
+    // 🔥 THE FIX: Create a copy and sort by ID so the daily quote NEVER shuffles
+    const stableQuotes = [...quotes].sort((a, b) => {
+      if (a.id < b.id) return -1;
+      if (a.id > b.id) return 1;
+      return 0;
+    });
+    
+    // Get today's date as a string
     const todayStr = new Date().toDateString();
     
     // Create a stable number from the date
@@ -688,9 +694,9 @@
     }
     
     // Pick the quote based on the daily hash
-    const dailyIndex = Math.abs(hash) % quotes.length;
+    const dailyIndex = Math.abs(hash) % stableQuotes.length;
     
-    const q = quotes[dailyIndex];
+    const q = stableQuotes[dailyIndex];
     document.getElementById('qotd-text').innerText = '"' + q.text + '"';
     document.getElementById('qotd-author').innerText = 'by ' + q.author;
   }
@@ -900,4 +906,4 @@
 
 </script>
 </body>
-          </html>
+  </html>
