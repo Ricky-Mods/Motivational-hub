@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivational Hub | Ignite Your Vision</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* ================= CSS STYLES ================= */
+  :root {
+    --primary: #6d28d9;
+    --primary-light: #8b5cf6;
+    --accent: #f59e0b;
+    --bg: #f8fafc;
+    --text: #1e293b;
+    --text-light: #64748b;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.1), 0 10px 10px rgba(0, 0, 0, 0.04);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.7; }
+  a { text-decoration: none; color: inherit; }
+
+  /* --- Sticky Header --- */
+  header {
+    position: sticky; top: 0; z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow);
+    padding: 15px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 15px;
+  }
+  .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .logo span { color: var(--accent); }
+  nav { display: flex; gap: 20px; flex-wrap: wrap; }
+  nav a { font-weight: 600; color: var(--text-light); cursor: pointer; transition: 0.3s; }
+  nav a:hover, nav a.active { color: var(--primary); transform: translateY(2px); }
+
+  /* --- Layout & Sections --- */
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 5%; min-height: 80vh; }
+  .page { display: none; animation: fadeIn 0.5s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* --- Home Hero Section --- */
+  .hero { display: flex; align-items: center; gap: 50px; margin-bottom: 50px; background: var(--white); padding: 40px; border-radius: 25px; box-shadow: var(--shadow-lg); }
+  .hero-text { flex: 1; }
+  .hero-text h1 { font-size: 3rem; line-height: 1.2; margin-bottom: 20px; color: var(--text); font-weight: 800; }
+  .hero-text h1 span { color: var(--primary); }
+  .hero-text p { font-size: 1.1rem; color: var(--text-light); margin-bottom: 30px; }
+  .hero-image { flex: 1; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); position: relative; }
+  .hero-image img { width: 100%; height: auto; display: block; transition: transform 0.5s; }
+  .hero-image:hover img { transform: scale(1.05); }
+  .hero-credit { position: absolute; bottom: 10px; right: 15px; background: rgba(0,0,0,0.6); color: white; font-size: 0.8rem; padding: 4px 10px; border-radius: 20px; }
+
+  /* --- Quote of the Day --- */
+  .qotd { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; padding: 40px; border-radius: 20px; text-align: center; margin-bottom: 50px; box-shadow: var(--shadow-lg); }
+  .qotd h2 { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; color: var(--accent); }
+  .qotd p { font-size: 1.5rem; font-weight: 600; margin-bottom: 15px; }
+  .qotd span { font-weight: 400; color: #e2e8f0; }
+
+  /* --- Quotes Grid & Filters --- */
+  .section-title { text-align: center; font-size: 2.2rem; margin-bottom: 20px; font-weight: 800; }
+  .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+  .filter-btn { padding: 8px 20px; border: none; border-radius: 30px; background: var(--white); color: var(--text); box-shadow: var(--shadow); cursor: pointer; font-weight: 600; transition: 0.3s; }
+  .filter-btn.active, .filter-btn:hover { background: var(--primary); color: white; }
+  
+  .quotes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; }
+  .quote-card {
+    background: var(--white); padding: 30px; border-radius: 15px;
+    box-shadow: var(--shadow); border-top: 6px solid var(--primary);
+    transition: transform 0.3s, box-shadow 0.3s; display: flex; flex-direction: column;
+  }
+  .quote-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+  .quote-category { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; letter-spacing: 1px; }
+  .quote-text { font-size: 1.05rem; margin-bottom: 15px; font-weight: 500; flex-grow: 1; line-height: 1.6; }
+  .quote-author { font-weight: 700; color: var(--primary); text-align: right; font-size: 0.9rem; margin-bottom: 15px; }
+
+  /* --- Reactions & Comments --- */
+  .reaction-bar { display: flex; gap: 8px; padding-top: 15px; border-top: 1px solid #e2e8f0; flex-wrap: wrap; align-items: center; }
+  .reaction-btn { 
+    display: flex; align-items: center; gap: 5px; background: #f1f5f9; border: 1px solid #e2e8f0; 
+    border-radius: 20px; padding: 5px 12px; color: var(--text); font-size: 0.9rem; 
+    cursor: pointer; transition: 0.2s; font-weight: 600;
+  }
+  .reaction-btn:hover { background: #e2e8f0; transform: scale(1.05); }
+  .reaction-btn:active { transform: scale(0.95); }
+  .comment-toggle { 
+    margin-left: auto; background: none; border: none; color: var(--primary); 
+    font-weight: 700; cursor: pointer; font-size: 0.85rem; display: flex; align-items: center; gap: 5px;
+  }
+  .comment-toggle:hover { text-decoration: underline; }
+  
+  .comments-section { 
+    display: none; flex-direction: column; gap: 10px; background: #f8fafc; 
+    padding: 15px; border-radius: 10px; margin-top: 15px; border: 1px solid #e2e8f0;
+  }
+  .comment-list { display: flex; flex-direction: column; gap: 8px; max-height: 180px; overflow-y: auto; }
+  .single-comment { background: white; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; border-left: 3px solid var(--primary-light); box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+  .comment-input-box { display: flex; gap: 8px; margin-top: 5px; }
+  .comment-input-box input { flex: 1; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.85rem; outline: none; font-family: inherit; }
+  .comment-input-box button { background: var(--primary); color: white; border: none; padding: 8px 15px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem; }
+
+  /* --- Admin Panel --- */
+  .admin-box { max-width: 550px; margin: 0 auto; background: var(--white); padding: 40px; border-radius: 15px; box-shadow: var(--shadow-lg); }
+  .admin-box h2 { text-align: center; margin-bottom: 20px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-weight: 600; margin-bottom: 8px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--primary); }
+  .btn {
+    width: 100%; padding: 14px; background: var(--primary); color: white;
+    border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s; font-size: 1rem;
+  }
+  .btn:hover { background: var(--primary-light); }
+  .btn-danger { background: #ef4444; margin-top: 10px; }
+  .btn-danger:hover { background: #dc2626; }
+
+  /* --- Blog & About --- */
+  .content-box { background: var(--white); padding: 40px; border-radius: 15px; box-shadow: var(--shadow); margin-bottom: 20px; }
+  .content-box p { margin-bottom: 15px; color: var(--text-light); font-size: 1.05rem; }
+  .about-img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 15px; margin-bottom: 20px; }
+
+  /* --- Contact & Footer --- */
+  .whatsapp-btn { background: #25D366; color: white; padding: 15px 30px; border-radius: 50px; display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; margin-top: 20px; box-shadow: var(--shadow); transition: 0.3s; }
+  .whatsapp-btn:hover { transform: scale(1.05); box-shadow: var(--shadow-lg); }
+  
+  footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 40px 20px; margin-top: 60px; }
+  footer h3 { color: white; margin-bottom: 10px; font-size: 1.5rem; }
+  footer p { margin-bottom: 10px; }
+  footer a { color: var(--accent); font-weight: bold; }
+  .developer-tag { margin-top: 20px; font-size: 0.9rem; color: #64748b; }
+
+  /* --- Responsive --- */
+  @media (max-width: 768px) {
+    .hero { flex-direction: column; padding: 20px; text-align: center; gap: 30px; }
+    .hero-text h1 { font-size: 2.2rem; }
+    header { flex-direction: column; }
+    nav { justify-content: center; }
+    .qotd p { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- STICKY HEADER -->
+<header>
+  <div class="logo" onclick="navigate('home')">Motivational<span>Hub</span></div>
+  <nav>
+    <a onclick="navigate('home')" class="active" id="nav-home">Home</a>
+    <a onclick="navigate('quotes')" id="nav-quotes">Quote Library</a>
+    <a onclick="navigate('blog')" id="nav-blog">Blog</a>
+    <a onclick="navigate('about')" id="nav-about">About</a>
+    <a onclick="navigate('contact')" id="nav-contact">Contact</a>
+    <a onclick="navigate('admin')" id="nav-admin" style="color: var(--accent);">Admin Panel</a>
+  </nav>
+</header>
+
+<!-- MAIN CONTAINER -->
+<div class="container">
+
+  <!-- ================= HOME PAGE ================= -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Ignite Your <span>Vision</span>. Empower Your Future.</h1>
+        <p>Welcome to Motivational Hub. A sanctuary for students, dreamers, and leaders to find the spark they need to achieve greatness.</p>
+        <button class="btn" style="width: auto; padding: 12px 30px;" onclick="navigate('quotes')">Explore Quotes</button>
+      </div>
+      <div class="hero-image">
+        <img src="me.jpg" alt="Ricky">
+        <div class="hero-credit">Inspired by Ricky</div>
+      </div>
+    </div>
+
+    <!-- Quote of the Day Feature -->
+    <div class="qotd" id="qotd-container">
+      <h2>Quote of the Day</h2>
+      <p id="qotd-text"></p>
+      <span id="qotd-author"></span>
+    </div>
+
+    <h2 class="section-title">Recent Additions</h2>
+    <div class="quotes-grid" id="home-quotes-container">
+      <!-- Top 3 quotes injected here -->
+    </div>
+    <div style="text-align: center; margin-top: 40px;">
+      <button class="btn" style="width: auto; padding: 12px 30px;" onclick="navigate('quotes')">View All Quotes</button>
+    </div>
+  </section>
+
+  <!-- ================= QUOTE LIBRARY PAGE ================= -->
+  <section id="page-quotes" class="page">
+    <h2 class="section-title">Explore The Library</h2>
+    
+    <!-- Filters -->
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterQuotes('All', this)">All</button>
+      <button class="filter-btn" onclick="filterQuotes('Inspiration', this)">Inspirations</button>
+      <button class="filter-btn" onclick="filterQuotes('Wise Saying', this)">Wise Sayings</button>
+      <button class="filter-btn" onclick="filterQuotes('Proverb', this)">Proverbs</button>
+    </div>
+
+    <div class="quotes-grid" id="library-quotes-container">
+      <!-- Filtered quotes will be injected here -->
+    </div>
+  </section>
+
+  <!-- ================= BLOG PAGE ================= -->
+  <section id="page-blog" class="page">
+    <h2 class="section-title">The Visionary Blog</h2>
+    <div class="content-box">
+      <h3>How to Stay Motivated During Finals</h3>
+      <p style="font-size: 0.9rem; color: var(--text-light);">Posted on October 12, 2026</p>
+      <p>Finals week can feel overwhelming, but remember why you started. Break your study sessions into 25 minute chunks using the Pomodoro technique, stay hydrated, and keep your vision board visible on your desk. Your future self will thank you for the hard work you put in today.</p>
+    </div>
+    <div class="content-box">
+      <h3>The Power of a 5 Year Vision</h3>
+      <p style="font-size: 0.9rem; color: var(--text-light);">Posted on October 05, 2026</p>
+      <p>Where do you see yourself in five years? Having a clear vision acts as a compass. When you know where you are going, the daily obstacles become much easier to navigate. Take 10 minutes today to write down exactly what your ideal life looks like and take one small step towards it.</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT PAGE ================= -->
+  <section id="page-about" class="page">
+    <h2 class="section-title">About Us</h2>
+    <div class="content-box">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Team working together" class="about-img">
+      <p><strong>Motivational Hub</strong> was founded with one single goal: to remind people that they are capable of extraordinary things.</p>
+      <p>We believe that inspiration is the fuel for action. Whether you are a student preparing for exams, an entrepreneur building a startup, or someone just looking for a reason to keep going, we are here to provide the words that spark your fire.</p>
+      <p>Our platform allows our community administrators to upload fresh, inspiring quotes daily. We are dedicated to building a positive digital environment that pushes you toward your highest potential.</p>
+      <p style="font-size: 1.2rem; font-weight: 600; color: var(--primary); margin-top: 20px;">This platform was proudly developed by RICKY.</p>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT PAGE ================= -->
+  <section id="page-contact" class="page">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="admin-box" style="text-align: center;">
+      <h3>Need to talk to us?</h3>
+      <p style="color: var(--text-light); margin-bottom: 20px;">We are always here to listen and support you on your journey.</p>
+      
+      <p style="font-weight: 600; font-size: 1.2rem; margin-bottom: 10px;">WhatsApp Us Directly</p>
+      <a href="https://wa.me/256793510510" target="_blank" class="whatsapp-btn">
+        <span style="font-size: 1.5rem;">📞</span> Chat on WhatsApp
+      </a>
+      <p style="margin-top: 15px; font-weight: bold; color: var(--primary);">+256 793 510510</p>
+      
+      <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e2e8f0;">
+      
+      <p>Or send an email to: <br> <b>hello@motivationalhub.com</b></p>
+    </div>
+  </section>
+
+  <!-- ================= ADMIN PANEL ================= -->
+  <section id="page-admin" class="page">
+    <h2 class="section-title">Admin Control Center</h2>
+    
+    <!-- Login Form -->
+    <div id="admin-login-view" class="admin-box">
+      <h2>🔒 Secure Login</h2>
+      <div class="form-group">
+        <label>Admin Password</label>
+        <input type="password" id="admin-password" placeholder="Enter password">
+  
+      </div>
+      <button class="btn" onclick="loginAdmin()">Login</button>
+    </div>
+
+    <!-- Admin Dashboard (Hidden by default) -->
+    <div id="admin-dashboard-view" style="display: none;">
+      <div class="admin-box" style="max-width: 700px; margin-bottom: 30px;">
+        <h2>➕ Publish New Quote</h2>
+        <div class="form-group">
+          <label>Quote Text</label>
+          <textarea id="new-quote-text" rows="4" placeholder="Enter the inspirational quote..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="new-quote-author" placeholder="e.g., Nelson Mandela">
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="new-quote-category">
+            <option value="Inspiration">Inspiration</option>
+            <option value="Wise Saying">Wise Saying</option>
+            <option value="Proverb">Proverb</option>
+          </select>
+        </div>
+        <button class="btn" onclick="addQuote()">Publish to Website</button>
+        <button class="btn btn-danger" onclick="logoutAdmin()">Log Out</button>
+      </div>
+
+      <div class="admin-box" style="max-width: 700px;">
+        <h2>Manage Quotes</h2>
+        <div id="admin-quotes-list"></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <h3>Motivational Hub</h3>
+  <p>Igniting visions and empowering dreams.</p>
+  <p>WhatsApp: <a href="https://wa.me/256793510510" target="_blank">+256 793 510510</a></p>
+  <div class="developer-tag">
+    &copy; 2026 Motivational Hub. All Rights Reserved. <br>
+    Designed and Developed by <b style="color:white;">Ricky</b>
+  </div>
+</footer>
+
+<script>
+  /* ================= JAVASCRIPT LOGIC ================= */
+
+  const defaultQuotes = [
+    { text: "Your unbreakable spirit is the perfect trigger for a massive transformation. Do not let temporary problems blur your clear vision. Instead, build your dreams with relentless determination and create a legacy that outshines average living.", author: "Ricky", category: "Inspiration" },
+    { text: "The journey of a thousand miles begins with a single step. Do not be afraid of taking that first step because the path will reveal itself as you walk. Trust your instincts, learn from your mistakes, and never be discouraged by the distance ahead, for it is the journey that shapes you into who you are meant to be.", author: "Lao Tzu", category: "Wise Saying" },
+    { text: "A smooth sea never makes a skilled sailor. If you want to see the rainbow, you have to endure the rain. Life will throw storms your way, but those storms are simply lessons in disguise, preparing you for a brighter and stronger tomorrow. Embrace the struggle, for it is building your character.", author: "English Proverb", category: "Proverb" },
+    { text: "Success is not final, failure is not fatal: it is the courage to continue that counts. You must wake up every morning with the determination to succeed, knowing that your past does not define your future. Every step forward, no matter how small, is progress towards your ultimate vision.", author: "Winston Churchill", category: "Inspiration" },
+    { text: "A seed does not grow into a giant tree overnight; it requires patience, water, and sunlight. Your dreams are the same. Give them time, feed them with hard work, and they will eventually reach the sky.", author: "Ricky", category: "Proverb" },
+    { text: "Do not go where the path may lead, go instead where there is no path and leave a trail. The greatest discoveries and achievements in human history were made by those who dared to step into the unknown. Be brave enough to create your own destiny and inspire others to do the same.", author: "Ralph Waldo Emerson", category: "Wise Saying" },
+    { text: "A river cuts through rock, not because of its power, but because of its persistence. If you want to achieve your goals, you must show up every single day and keep pushing forward. Consistency is the magic key that unlocks the doors of success. Keep flowing, no matter what obstacles stand in your way.", author: "African Proverb", category: "Proverb" },
+    { text: "Your time is limited, so do not waste it living someone else's life. Do not be trapped by dogma which is living with the results of other people's thinking. Have the courage to follow your heart and intuition. They somehow already know what you truly want to become. Everything else is secondary.", author: "Steve Jobs", category: "Inspiration" },
+    { text: "A sharp axe is useless without a strong arm to swing it. Your natural talents mean nothing without the discipline to use them every single day. Hard work beats talent when talent refuses to work hard.", author: "Ricky", category: "Proverb" },
+    { text: "The man who moves a mountain begins by carrying away small stones. Never underestimate the power of small, consistent efforts. A little bit of progress every day adds up to massive results over time. Do not despise humble beginnings, for that is where greatness is forged.", author: "Chinese Proverb", category: "Proverb" },
+    { text: "Our deepest fear is not that we are inadequate. Our deepest fear is that we are powerful beyond measure. It is our light, not our darkness that most frightens us. We ask ourselves, Who am I to be brilliant, gorgeous, talented, and fabulous? Actually, who are you not to be?", author: "Marianne Williamson", category: "Inspiration" },
+    { text: "Silence is often the loudest answer you can give to a fool. Protect your peace by choosing your battles wisely and ignoring unnecessary noise. Your focus is a weapon, do not let anyone distract you from your goals.", author: "Ricky", category: "Wise Saying" },
+    { text: "Fall seven times, stand up eight. Failure is not the opposite of success, it is a part of success. Every time you fall, you learn something new that will help you succeed on the next try. Do not let a setback keep you down. Brush yourself off and try again.", author: "Japanese Proverb", category: "Proverb" },
+    { text: "If you want to lift yourself up, lift up someone else. There is no better way to find your own purpose than by helping others find theirs. A candle loses nothing by lighting another candle. Your kindness and generosity will always find their way back to you.", author: "Booker T. Washington", category: "Inspiration" },
+    { text: "Do not fear the slow walk of a person who never stops. Consistency is the secret key that opens the heaviest doors of success. It does not matter how slowly you go, as long as you do not quit.", author: "Ricky", category: "Wise Saying" },
+    { text: "Knowledge is like a garden; if it cannot be cultivated, it cannot be harvested. You must never stop learning and growing. Read books, ask questions, and seek new experiences. The world is constantly changing, and a hungry mind is the best tool for success.", author: "African Proverb", category: "Proverb" },
+    { text: "Doubt kills more dreams than failure ever will. The moment you stop believing in yourself, you give up your power. You must trust that you have what it takes to overcome any obstacle. Stand firm in your faith, silence the voice of doubt, and move forward with confidence.", author: "Suzy Kassem", category: "Inspiration" },
+    { text: "A calm mind is a powerful weapon. When the world is screaming, the person who stays quiet and focused is the one who will find the solution. Master your emotions, and you master your destiny.", author: "Ricky", category: "Wise Saying" },
+    { text: "He who asks a question is a fool for five minutes; he who does not ask a question remains a fool forever. Never be ashamed to ask for help or to seek clarification. The smartest people in the room are the ones who are always willing to learn from others.", author: "Chinese Proverb", category: "Proverb" },
+    { text: "You cannot swim for new horizons until you have the courage to lose sight of the shore. Growth requires leaving your comfort zone. If you want to discover what you are truly capable of, you must be willing to take a risk and step into the unknown.", author: "William Faulkner", category: "Inspiration" },
+    { text: "The deepest roots survive the strongest storms. Build your foundation on solid truth and hard work, and no challenge can uproot you. When life shakes you, your strong foundation will keep you standing.", author: "Ricky", category: "Proverb" },
+    { text: "The best time to plant a tree was 20 years ago. The second best time is now. Do not let regret hold you back. It is never too late to start a new journey, learn a new skill, or chase a new dream. Start today, and your future self will thank you.", author: "Chinese Proverb", category: "Proverb" },
+    { text: "If you want to fly, you have to give up the things that weigh you down. This could be toxic relationships, limiting beliefs, or the fear of what others think. You cannot rise to your highest potential if you are carrying dead weight. Let it go and soar.", author: "Toni Morrison", category: "Inspiration" },
+    { text: "Your current struggle is just the training ground for your future empire. Do not quit when it gets hard; push harder because your breakthrough is closer than you think. The pain you feel today is building your strength for tomorrow.", author: "Ricky", category: "Inspiration" },
+    { text: "If you want to go fast, go alone. If you want to go far, go together. No one achieves massive success entirely on their own. Build a team, surround yourself with people who support you, and work together towards a shared vision. Unity is strength.", author: "African Proverb", category: "Proverb" },
+    { text: "It is during our darkest moments that we must focus to see the light. The human spirit is incredibly resilient. Even when everything seems lost, there is always a spark of hope. Hold onto that spark, and let it guide you through the storm.", author: "Aristotle", category: "Inspiration" },
+    { text: "Fear is a thief that steals your dreams while you sleep. Wake up, take action, and chase your goals before the sun sets on another day. You cannot wait for fear to leave; you must act in spite of it.", author: "Ricky", category: "Inspiration" },
+    { text: "The wind does not break a tree that bends. Flexibility is a key to survival and success. Be adaptable. When life changes direction, do not fight it. Adjust your sails and keep moving forward. Those who are stubborn often break, but those who are adaptable thrive.", author: "African Proverb", category: "Proverb" },
+    { text: "If there is no struggle, there is no progress. Power concedes nothing without a demand. You have to fight for your dreams. The road to success is paved with challenges and setbacks. Embrace the struggle, because it is the price of your future freedom.", author: "Frederick Douglass", category: "Inspiration" },
+    { text: "A clear vision is the compass that guides you through the fog of life. Without a destination in mind, you will wander aimlessly. Decide where you want to go, and let nothing stop you from getting there.", author: "Ricky", category: "Wise Saying" },
+    { text: "A wise man changes his mind, a fool never will. Being open to new information is a sign of intelligence, not weakness. If you learn something new that proves you were wrong, change your position. Growth requires the humility to admit you do not know everything.", author: "Spanish Proverb", category: "Proverb" },
+    { text: "You must be the change you wish to see in the world. Stop waiting for someone else to fix things. If you want to see more kindness, be kind. If you want to see justice, stand up for what is right. Your actions have the power to inspire a ripple effect.", author: "Mahatma Gandhi", category: "Inspiration" },
+    { text: "You cannot build a house on a weak foundation. Take time to strengthen your mind, your body, and your skills before you try to conquer the world. Preparation is the key to lasting success.", author: "Ricky", category: "Proverb" },
+    { text: "Do not count your chickens before they hatch. Do not make plans based on assumptions or celebrate a victory before it is actually secured. Stay grounded, stay focused, and wait until the outcome is certain before you start celebrating.", author: "English Proverb", category: "Proverb" },
+    { text: "Do not let yesterday take up too much of today. The past is a place of reference, not a place of residence. Learn from your mistakes, forgive yourself, and move on. Today is a new blank page, and you have the pen to write a great chapter.", author: "Will Rogers", category: "Inspiration" },
+    { text: "Do not seek validation from those who cannot understand your vision. Small minds will always try to pull down great people. Stand firm in your talent and let your success do all the talking for you.", author: "Ricky", category: "Wise Saying" },
+    { text: "The early bird catches the worm. Success often goes to those who are proactive, prepared, and willing to put in the work before others even wake up. Be punctual, be diligent, and seize the opportunities that present themselves.", author: "English Proverb", category: "Proverb" },
+    { text: "The future belongs to those who believe in the beauty of their dreams. You must have a vision that is larger than your current circumstances. Let that vision pull you forward through the difficult times, knowing that the reward is worth the journey.", author: "Eleanor Roosevelt", category: "Inspiration" },
+    { text: "True wealth is not measured by how much money you have, but by the good impact you have on other people. Be kind, be generous, and leave a mark on the world that lasts long after you are gone.", author: "Ricky", category: "Wise Saying" },
+    { text: "Two heads are better than one. Collaboration and teamwork are essential for solving complex problems. Do not try to do everything by yourself. Seek out the expertise and perspectives of others to achieve a better outcome.", author: "English Proverb", category: "Proverb" },
+    { text: "It does not matter how slowly you go as long as you do not stop. Consistency is the secret ingredient to success. You will face setbacks, but as long as you keep putting one foot in front of the other, you are making progress toward your goal.", author: "Confucius", category: "Inspiration" },
+    { text: "Your mindset is the most powerful tool you own. Fill it with hope, keep it steady with discipline, and push it forward with ambition. A strong mind can survive any storm and come out winning.", author: "Ricky", category: "Inspiration" },
+    { text: "Actions speak louder than words. Anyone can make promises or talk about their grand plans. But true character and commitment are revealed through consistent, tangible actions. Let your results be the proof of your intentions.", author: "English Proverb", category: "Proverb" },
+    { text: "Great things never come from comfort zones. You must be willing to challenge yourself and push beyond your perceived limits. The magic happens when you step out into the unknown and trust in your ability to figure things out.", author: "Unknown", category: "Inspiration" },
+    { text: "We create our own limits. When you realize that the walls holding you back are built by your own mind, you unlock the power to tear them down and step into a world of endless possibilities.", author: "Ricky", category: "Inspiration" },
+    { text: "Beauty is in the eye of the beholder. Do not let society define what is beautiful or valuable. Trust your own judgment and appreciate the unique qualities in yourself and others. Value is subjective, and true beauty radiates from within.", author: "English Proverb", category: "Proverb" },
+    { text: "The only way to do great work is to love what you do. If you have not found it yet, keep looking. Do not settle. As with all matters of the heart, you will know when you find it. And, like any great relationship, it just gets better as the years roll on.", author: "Steve Jobs", category: "Inspiration" },
+    { text: "Endurance is the secret weapon of highly successful people. In a world where everyone wants quick results, those who keep going through the tough times are the ones who win the prize.", author: "Ricky", category: "Wise Saying" },
+    { text: "Better late than never. While it is always best to be on time, it is far better to accomplish something late than to never accomplish it at all. Do not let the fact that you are starting late stop you from starting.", author: "English Proverb", category: "Proverb" },
+    { text: "Believe you can and you are halfway there. The power of a positive mindset cannot be overstated. Your thoughts shape your reality. If you approach challenges with the belief that you will overcome them, you are already on the path to victory.", author: "Theodore Roosevelt", category: "Inspiration" },
+    { text: "Your words have the power to build or destroy. Speak with purpose, be clear, and fill your conversations with hope. A controlled tongue is the sign of a truly smart person.", author: "Ricky", category: "Wise Saying" },
+    { text: "Birds of a feather flock together. The people you choose to surround yourself with will significantly impact your mindset, your habits, and your future. Choose your friends wisely, and ensure they are lifting you up, not dragging you down.", author: "English Proverb", category: "Proverb" },
+    { text: "The best and most beautiful things in the world cannot be seen or even touched; they must be felt with the heart. Material wealth will fade, but the love you give, the kindness you share, and the impact you make will last forever.", author: "Helen Keller", category: "Inspiration" },
+    { text: "Do not let comfort steal the excitement of trying new things. Growth requires you to step bravely into the unknown, trusting that your inner strength will catch you if you fall.", author: "Ricky", category: "Inspiration" },
+    { text: "Do not put all your eggs in one basket. Diversify your efforts and your resources. Do not rely on a single source of income, a single skill, or a single relationship for your entire well being. Spread your risk to protect your future.", author: "English Proverb", category: "Proverb" },
+    { text: "You miss 100% of the shots you do not take. The only guaranteed failure is the one you do not attempt. Take the shot. Apply for the job, ask the person out, start the business. Even if you miss, you will learn and grow. The regret of not trying is far worse.", author: "Wayne Gretzky", category: "Inspiration" },
+    { text: "Time is the only thing you cannot get back. Spend it wisely on things that build your knowledge, protect your health, and push your purpose forward. Waste time, and you waste your life.", author: "Ricky", category: "Wise Saying" },
+    { text: "Every cloud has a silver lining. Even in the darkest situations, there is always something positive to be found. Look for the lesson, the hidden opportunity, or the unexpected blessing. Optimism is a choice you can make in any circumstance.", author: "English Proverb", category: "Proverb" },
+    { text: "What lies behind us and what lies before us are tiny matters compared to what lies within us. You possess an inner strength and resilience that is far greater than any obstacle you will face. Tap into that power and let it propel you forward.", author: "Ralph Waldo Emerson", category: "Inspiration" },
+    { text: "To earn respect, you must first show honesty and responsibility. The true test of a person is not how they act when they win, but how they behave when they lose.", author: "Ricky", category: "Wise Saying" },
+    { text: "Honesty is the best policy. While a lie might seem easier in the short term, it always creates a tangled web of complications. The truth is the foundation of trust, and trust is essential for building strong relationships and a successful life.", author: "English Proverb", category: "Proverb" },
+    { text: "Real change, enduring change, happens one step at a time. You do not have to overhaul your entire life overnight. Start small. Do one thing differently today. Build a healthy habit. Make one better choice. Small steps, compounded over time, create massive transformation.", author: "Ruth Bader Ginsburg", category: "Inspiration" },
+    { text: "Doubt is a thief that steals your potential. Destroy it by focusing on what you can do and the battles you have already won. You are much stronger than the bad thoughts in your head.", author: "Ricky", category: "Inspiration" },
+    { text: "If it is not broken, do not fix it. Sometimes we overcomplicate things by trying to improve a system that is already working perfectly. Recognize when you need to intervene and when it is best to leave things alone.", author: "English Proverb", category: "Proverb" },
+    { text: "In the middle of difficulty lies opportunity. When things get tough, do not look for the exit. Look for the lesson. The greatest breakthroughs often occur during the most challenging times. Keep your eyes open and your mind receptive.", author: "Albert Einstein", category: "Inspiration" },
+    { text: "A truly strong mind is a peaceful place. In a world full of distractions, the ability to stay calm, focused, and unbothered by drama is a real superpower.", author: "Ricky", category: "Wise Saying" },
+    { text: "Practice makes perfect. The only way to master a skill is through repetition and dedicated effort. Do not expect to be excellent at something the first time you try it. Commit to the process, embrace the mistakes, and keep practicing.", author: "English Proverb", category: "Proverb" },
+    { text: "Do what you can, with what you have, where you are. You do not need to wait for the perfect resources or the perfect conditions. Start right now, with whatever you have, and make the most of it. Progress begins with action, not with waiting.", author: "Theodore Roosevelt", category: "Inspiration" },
+    { text: "Do not make yourself smaller to fit into places you have outgrown. If a room cannot handle your brilliance, you must leave and build your own stage where you belong.", author: "Ricky", category: "Inspiration" },
+    { text: "The pen is mightier than the sword. Ideas, words, and diplomacy have a far greater and more lasting impact than violence and aggression. Use your voice and your intellect to solve problems and inspire change.", author: "English Proverb", category: "Proverb" },
+    { text: "The only person you are destined to become is the person you decide to be. Your past does not dictate your future. You have the power to change your direction at any moment. Make a choice today to become the best version of yourself, and take action towards that goal.", author: "Ralph Waldo Emerson", category: "Inspiration" },
+    { text: "Mastery comes from repeating the basics until you cannot get them wrong. Do not hate the boring work; those are the brush strokes that paint the masterpiece of your future. Greatness is a habit.", author: "Ricky", category: "Wise Saying" },
+    { text: "You can lead a horse to water, but you cannot make it drink. You can offer someone advice, provide them with resources, or show them a better way, but you cannot force them to take action. Ultimately, change must come from within.", author: "English Proverb", category: "Proverb" },
+    { text: "If you want to achieve greatness, stop asking for permission. The world does not owe you anything, but you owe it to yourself to pursue your dreams with relentless determination. Forge your own path and never look back.", author: "Unknown", category: "Inspiration" },
+    { text: "Embrace the challenges you face, because they are testing how badly you want your dreams. The easy path leads to average results; the hard path leads to amazing success.", author: "Ricky", category: "Inspiration" },
+    { text: "A picture is worth a thousand words. Visual communication is incredibly powerful. Sometimes, an image, a diagram, or a demonstration can convey a complex idea much faster and more effectively than a long explanation.", author: "English Proverb", category: "Proverb" },
+    { text: "Failure is the opportunity to begin again more intelligently. Do not be ashamed of your mistakes. Instead, use them as data. Analyze what went wrong, adjust your approach, and try again with the wisdom you have gained.", author: "Henry Ford", category: "Inspiration" },
+    { text: "How you see the world shapes your reality. If you look for opportunities, your mind will find them. We always find exactly what we train our brains to look for.", author: "Ricky", category: "Wise Saying" },
+    { text: "All that glitters is not gold. Appearances can be deceiving. Just because something looks shiny, attractive, or successful on the outside does not mean it is valuable or good for you on the inside. Look beyond the surface.", author: "English Proverb", category: "Proverb" },
+    { text: "The secret of getting ahead is getting started. The hardest part of any task is the first step. Once you overcome the initial friction and start moving, momentum will carry you forward. Stop overthinking and just begin.", author: "Mark Twain", category: "Inspiration" },
+    { text: "The biggest tragedy is not failing, but never trying because you were afraid of what others might think. Be bold, make some noise, and let your impact be loud and clear.", author: "Ricky", category: "Inspiration" },
+    { text: "Do not bite the hand that feeds you. Be grateful and respectful to the people who support you, employ you, or provide you with opportunities. Biting the hand that helps you is a quick way to lose that support.", author: "English Proverb", category: "Proverb" },
+    { text: "The mind is everything. What you think you become. Guard your thoughts carefully. If you dwell on negative, limiting thoughts, you will create a negative, limited reality. Train your mind to focus on abundance and possibility.", author: "Buddha", category: "Inspiration" },
+    { text: "Train your mind to find hidden opportunities in every crisis. Where average people see a wall, great people see a door. You must learn to see beyond the obvious and use the situation to your advantage.", author: "Ricky", category: "Wise Saying" },
+    { text: "If you want something done right, do it yourself. While delegation is important, sometimes it is faster and more reliable to take personal responsibility for a critical task. Do not rely on others for things that are of utmost importance to you.", author: "English Proverb", category: "Proverb" },
+    { text: "You have to learn the rules of the game. And then you have to play better than anyone else. There is no shortcut to success. You must put in the time, learn your craft, and then commit to being the absolute best at what you do.", author: "Albert Einstein", category: "Inspiration" },
+    { text: "True freedom is the courage to live life on your own terms. Reject the expectations of society. Your life is a blank canvas; paint a picture of purpose, passion, and total independence.", author: "Ricky", category: "Inspiration" },
+    { text: "Make hay while the sun shines. Take advantage of favorable conditions when they present themselves. Opportunities are often fleeting, so you must be prepared to act quickly and make the most of a good situation while it lasts.", author: "English Proverb", category: "Proverb" },
+    { text: "Do not watch the clock. Do what it does. Keep going. Time is constantly moving forward, and so should you. Do not allow your energy to be dictated by the passage of time. Focus on your mission and keep pushing forward.", author: "Sam Levenson", category: "Inspiration" },
+    { text: "Do not confuse being busy with making progress. It is possible to run around all day and achieve nothing. Match your actions with a clear plan so every step moves you forward.", author: "Ricky", category: "Wise Saying" },
+    { text: "Too many cooks spoil the broth. When there are too many people trying to manage a project without clear direction, it can lead to confusion and failure. Establish clear leadership and roles to ensure things run smoothly.", author: "English Proverb", category: "Proverb" },
+    { text: "The pain you feel today will be the strength you feel tomorrow. Nothing in life is wasted if you use it as fuel for your growth. Your struggles are shaping you into a warrior. Embrace the pain, and let it build your resilience.", author: "Unknown", category: "Inspiration" },
+    { text: "Your legacy is not about what you collected, but what you gave away. Pour your time into others. Teach, help, and lift up people who cannot pay you back, because that is true wealth.", author: "Ricky", category: "Wise Saying" },
+    { text: "You cannot make an omelet without breaking a few eggs. Significant achievements often require sacrifice and disruption. To create something new and better, you sometimes have to break old patterns, accept some discomfort, and take calculated risks.", author: "English Proverb", category: "Proverb" },
+    { text: "Everything you have ever wanted is on the other side of fear. Fear is the boundary line that separates mediocrity from greatness. To achieve your dreams, you must be willing to step across that line and face your fears head on.", author: "George Addair", category: "Inspiration" },
+    { text: "Build the inner strength to handle the unexpected storms of life. You cannot control the weather, but you can control your reaction to it. Master your emotions to master your future.", author: "Ricky", category: "Wise Saying" },
+    { text: "A chain is only as strong as its weakest link. In any team or system, the weakest component determines the overall strength. Identify your weak points, whether in your skills, your health, or your team, and work to strengthen them.", author: "English Proverb", category: "Proverb" },
+    { text: "Your limitation is only your imagination. The only boundaries that truly exist are the ones you create in your own mind. Expand your imagination, and you expand your reality. Do not be afraid to dream big and aim high.", author: "Unknown", category: "Inspiration" },
+    { text: "You are still growing, but do not use that as an excuse to do nothing. Accept your flaws, but aggressively work on them. The only version of you that matters is the one you are trying to become.", author: "Ricky", category: "Inspiration" },
+    { text: "Do not judge a book by its cover. Do not form opinions about people or things based purely on outward appearances. Take the time to understand the content, the character, and the underlying reality before making a judgment.", author: "English Proverb", category: "Proverb" },
+    { text: "Push yourself, because no one else is going to do it for you. You are your own greatest advocate and your own toughest coach. Take responsibility for your life and demand excellence from yourself.", author: "Unknown", category: "Inspiration" },
+    { text: "When you want to quit, remember how much you have already sacrificed to get here. The hardest part of the journey is often right before the breakthrough. Hold on, and push a little harder.", author: "Ricky", category: "Inspiration" },
+    { text: "The grass is always greener on the other side of the fence. We often think others have it better than we do, but we are usually just seeing the highlights of their lives. Appreciate what you have, rather than envying what you think others have.", author: "English Proverb", category: "Proverb" },
+    { text: "Great things never come from comfort zones. The magic you are looking for is in the work you are avoiding. Do the hard things, have the difficult conversations, and take the risks. That is where you will find your true power.", author: "Unknown", category: "Inspiration" },
+    { text: "Do not let negative people who gave up on their own dreams ruin your vision. Protect your energy, choose your friends carefully, and surround yourself with people who push you to be better.", author: "Ricky", category: "Wise Saying" },
+    { text: "Strike while the iron is hot. When an opportunity arises, or when you have the momentum and energy to act, do it immediately. Delaying action can cause you to miss the perfect moment and lose the advantage.", author: "English Proverb", category: "Proverb" },
+    { text: "Dream it. Wish it. Do it. Having a dream is the first step, but it is absolutely useless without action. You must translate your desires into measurable goals and then execute. The world rewards those who do.", author: "Unknown", category: "Inspiration" },
+    { text: "The best weapon against fear and anxiety is focused action. Fear grows when you do nothing. The moment you take a single step forward, the shadows will fade and your path will become clear.", author: "Ricky", category: "Inspiration" },
+    { text: "There is no smoke without fire. Rumors and suspicions usually have some basis in reality. If multiple people are talking about a problem or a scandal, there is likely some truth to it. Investigate rather than ignore the signs.", author: "English Proverb", category: "Proverb" },
+    { text: "Success does not just find you. You have to go out and get it. It is not going to fall into your lap. You must be proactive, relentless, and resilient. Chase your goals with a ferocity that cannot be ignored.", author: "Unknown", category: "Inspiration" },
+    { text: "True greatness is a lonely journey. You must hold yourself to a standard that others may not understand. You have to be your own toughest coach and your biggest supporter.", author: "Ricky", category: "Wise Saying" },
+    { text: "You scratch my back and I will scratch yours. Reciprocity is an important part of human relationships and business. If you help others achieve their goals, they will usually be willing to help you achieve yours. Build mutually beneficial alliances.", author: "English Proverb", category: "Proverb" },
+    { text: "The harder you work for something, the greater you will feel when you achieve it. There is a unique joy and profound satisfaction in reaping the rewards of your own hard labor. Earn your success, and no one can take it from you.", author: "Unknown", category: "Inspiration" },
+    { text: "Life is a maze, not a straight line. You will hit dead ends and have to turn around. But if you keep your eyes on the prize, every wrong turn just teaches you a better way to reach the finish line.", author: "Ricky", category: "Proverb" },
+    { text: "Do not cross the bridge until you come to it. Do not waste time worrying about problems or situations that have not yet occurred. Deal with the present moment. If the problem eventually arises, you will handle it then.", author: "English Proverb", category: "Proverb" },
+    { text: "Do not stop when you are tired. Stop when you are done. Fatigue is temporary, but the regret of quitting is permanent. Dig deep, find your inner reservoir of strength, and push through to the finish line.", author: "Unknown", category: "Inspiration" },
+    { text: "Do not chase the temporary praise of the crowd. Instead, seek the quiet approval of your own heart. When you know you gave your absolute best, that feeling is all the reward you need.", author: "Ricky", category: "Wise Saying" },
+    { text: "The squeaky wheel gets the grease. If you want your needs or problems addressed, you must speak up and make yourself heard. Suffering in silence will not get you what you want. Advocate for yourself and demand attention.", author: "English Proverb", category: "Proverb" },
+    { text: "Wake up with determination. Go to bed with satisfaction. Start your day with a clear plan and a fierce commitment to your goals. At the end of the day, take pride in knowing you gave it your absolute all.", author: "Unknown", category: "Inspiration" },
+    { text: "Your mind is like a garden. If you do not plant good thoughts, bad ones will grow automatically. Water your mind with hope, discipline, and ambition every single day.", author: "Ricky", category: "Proverb" },
+    { text: "A rolling stone gathers no moss. If you are constantly moving and changing direction, you may never build deep roots or accumulate lasting success. However, staying stagnant also has its risks. Find a balance between movement and commitment.", author: "English Proverb", category: "Proverb" },
+    { text: "Do something today that your future self will thank you for. Every choice you make today is a seed planted for tomorrow. Make wise investments in your health, your education, and your relationships.", author: "Sean Patrick Flanery", category: "Inspiration" },
+    { text: "The ultimate show of power is self control. The ability to stay calm when provoked, to listen more than you speak, and to act only when the time is right, is the sign of a true master.", author: "Ricky", category: "Wise Saying" },
+    { text: "Better safe than sorry. Taking a cautious approach is usually wiser than taking a risky gamble and suffering the consequences. Think ahead, weigh the risks, and take preventative measures to protect yourself and your assets.", author: "English Proverb", category: "Proverb" },
+    { text: "Little things make big days. Do not underestimate the power of small, positive habits. A small act of kindness, a few minutes of reading, or a brief workout can compound into massive, life changing results over time.", author: "Unknown", category: "Inspiration" },
+    { text: "You are the only author of your life story. Do not give the pen to anyone else. Take control of your choices and write a story of winning, strength, and the endless pursuit of greatness.", author: "Ricky", category: "Inspiration" },
+    { text: "A leopard cannot change its spots. Core characteristics and deep seated habits are extremely difficult to change. Do not expect someone to completely alter who they are, especially if they are set in their ways. Be realistic about people's nature.", author: "English Proverb", category: "Proverb" },
+    { text: "It is going to be hard, but hard does not mean impossible. Everything worth having requires effort. The difficulty of the task is what makes the reward so sweet. Do not give up just because the journey is challenging.", author: "Unknown", category: "Inspiration" },
+    { text: "Do not allow the toxic opinions of those who have surrendered their own ambitions to pollute your vision. Protect your energy, curate your circle, and surround yourself exclusively with individuals who inspire you to elevate.", author: "Ricky", category: "Wise Saying" },
+    { text: "Many hands make light work. When a group of people come together to share the burden, the task becomes much easier and faster to complete. Teamwork and cooperation can overcome even the most overwhelming challenges.", author: "English Proverb", category: "Proverb" },
+    { text: "Do not wait for opportunity. Create it. The world is not going to hand you success on a silver platter. You must be resourceful, innovative, and bold enough to forge your own path and build your own doors.", author: "George Bernard Shaw", category: "Inspiration" },
+    { text: "The most potent weapon against anxiety is deliberate, focused action. Fear thrives in the vacuum of inactivity. The moment you take a step forward, the shadows begin to retreat and clarity will inevitably follow.", author: "Ricky", category: "Inspiration" },
+    { text: "The road to hell is paved with good intentions. It is not enough to simply mean well. If you do not follow through with action, or if your actions are misguided, your good intentions are worthless. Focus on actual results.", author: "English Proverb", category: "Proverb" },
+    { text: "The key to success is to focus on goals, not obstacles. If you spend all your time staring at the wall, you will never see the door. Keep your eyes fixed on the prize and navigate around whatever stands in your way.", author: "Brian Tracy", category: "Inspiration" },
+    { text: "True excellence is a solitary pursuit. It requires you to hold yourself to a standard of perfection that others may not comprehend. You must be your own fiercest critic and your most dedicated coach.", author: "Ricky", category: "Wise Saying" },
+    { text: "Absence makes the heart grow fonder. Sometimes, taking a step back or spending time apart can help you truly appreciate the people or things that are important to you. Distance can provide clarity and deepen connection.", author: "English Proverb", category: "Proverb" },
+    { text: "You do not have to be great to start, but you have to start to be great. Perfectionism is the enemy of progress. Embrace the messy beginning. Take that first clumsy step, and you will learn and improve as you go.", author: "Zig Ziglar", category: "Inspiration" },
+    { text: "Life is a labyrinth, not a straight line. You will encounter dead ends, detours, and abrupt turns. But if you maintain your unwavering focus on the destination, every detour simply becomes an opportunity to learn.", author: "Ricky", category: "Inspiration" },
+    { text: "Necessity is the mother of invention. When you are faced with a difficult problem or a lack of resources, your creativity and ingenuity will be forced to find a solution. Hardship often births the most brilliant innovations.", author: "English Proverb", category: "Proverb" },
+    { text: "If you are working on something that you really care about, you do not have to be pushed. The vision pulls you. When you are aligned with your true purpose, discipline becomes effortless, and your passion becomes a constant engine.", author: "Steve Jobs", category: "Inspiration" },
+    { text: "Do not chase the fleeting applause of the crowd. Instead, seek the profound, silent approval of your own conscience. When you know that you have given your absolute best effort, that internal validation is entirely sufficient.", author: "Ricky", category: "Wise Saying" },
+    { text: "Do not throw the baby out with the bathwater. When making changes or trying to get rid of bad things, be careful not to accidentally lose the good, valuable things in the process. Evaluate carefully before you eliminate.", author: "English Proverb", category: "Proverb" },
+    { text: "The best way to predict the future is to create it. Stop sitting around waiting to see what happens. Take control of the steering wheel, set your coordinates, and drive yourself toward the destination you desire.", author: "Peter Drucker", category: "Inspiration" },
+    { text: "Your mind is a fertile garden. If you do not proactively plant seeds of positivity, discipline, and ambition, weeds of doubt, fear, and mediocrity will inevitably take root. Tend to your mental garden with vigilance.", author: "Ricky", category: "Inspiration" },
+    { text: "A bad workman always blames his tools. If you are not getting the results you want, look in the mirror first. Do not blame your equipment, your circumstances, or other people. Take responsibility and improve your skills.", author: "English Proverb", category: "Proverb" },
+    { text: "Do not be afraid to give up the good to go for the great. Sometimes we settle for things that are comfortable and decent, missing out on the extraordinary things waiting for us if we just had the courage to let go.", author: "John D. Rockefeller", category: "Inspiration" },
+    { text: "The ultimate manifestation of power is restraint. The ability to remain calm under extreme provocation, to listen more than you speak, and to act only when the moment is strategically optimal is the mark of a true master.", author: "Ricky", category: "Wise Saying" },
+    { text: "The apple does not fall far from the tree. Children often inherit the characteristics, habits, and values of their parents. Consider the influence of your upbringing and environment, and actively choose what you want to carry forward.", author: "English Proverb", category: "Proverb" },
+    { text: "A goal is a dream with a deadline. Writing down your goals and setting a specific timeframe transforms them from vague wishes into actionable targets. This simple act holds you accountable and ignites your motivation.", author: "Napoleon Hill", category: "Inspiration" },
+    { text: "You are the sole author of your existence. Do not hand the pen to anyone else. Take absolute ownership of your narrative, and write a story of triumph, resilience, and a relentless pursuit of the extraordinary.", author: "Ricky", category: "Inspiration" },
+    { text: "The distance between dreams and reality is called action. You can dream as big as you want, but if you do not take the necessary steps, it will remain a fantasy. Close the gap with consistent, focused effort.", author: "Unknown", category: "Inspiration" },
+    { text: "The harder the conflict, the more glorious the triumph. What we obtain too cheap, we esteem too lightly. The struggles you face right now are making you stronger and making your eventual victory that much more meaningful.", author: "Thomas Paine", category: "Wise Saying" },
+    { text: "Be careful who you trust. Salt and sugar look the same. Not everyone who smiles at you is your friend, and not everyone who criticizes you is your enemy. Use discernment and observe people's actions, not just their words.", author: "Unknown", category: "Wise Saying" },
+    { text: "A person who never made a mistake never tried anything new. You have to be willing to fail if you want to innovate. Mistakes are simply the cost of doing business in the realm of progress.", author: "Albert Einstein", category: "Wise Saying" },
+    { text: "Silence is a source of great strength. You do not always need to explain yourself, defend your choices, or participate in every argument. Sometimes, the most powerful response is a calm, strategic silence.", author: "Lao Tzu", category: "Wise Saying" },
+    { text: "The mind is like water. When it is turbulent, it is difficult to see. When it is calm, everything becomes clear. Practice mindfulness and meditation to quiet your mind. Clarity and wisdom emerge from a place of inner stillness.", author: "Prasad Mahes", category: "Wise Saying" },
+    { text: "Do not spoil what you have by desiring what you have not; remember that what you now have was once among the things you only hoped for. Practice gratitude daily. Appreciate your current blessings before reaching for the next thing.", author: "Epicurus", category: "Wise Saying" },
+    { text: "A friend to all is a friend to none. It is better to have a few deep, meaningful relationships than a hundred shallow ones. Invest your time and energy in people who truly care about you and support your growth.", author: "Aristotle", category: "Wise Saying" },
+    { text: "Knowledge speaks, but wisdom listens. Being intelligent is not just about having the right answers; it is also about knowing when to shut up and listen. There is immense value in hearing the perspectives and experiences of others.", author: "Jimi Hendrix", category: "Wise Saying" },
+    { text: "Happiness depends upon ourselves. Do not expect other people or external circumstances to make you happy. Happiness is an inside job. It is a choice you make every single day, regardless of what is happening around you.", author: "Aristotle", category: "Wise Saying" },
+    { text: "The only person you should try to be better than is the person you were yesterday. Stop comparing yourself to others. Everyone is on their own unique journey. Focus on your own growth and strive for continuous improvement.", author: "Unknown", category: "Wise Saying" },
+    { text: "It is better to be hated for what you are than to be loved for what you are not. Authenticity is the highest form of self respect. Do not change yourself to fit into someone else's box. Be unapologetically you.", author: "Andre Gide", category: "Wise Saying" },
+    { text: "A wise man once said nothing. Sometimes, observing a situation and keeping your thoughts to yourself is the smartest move. Not every situation requires your input or your opinion. Protect your peace by staying out of unnecessary drama.", author: "Unknown", category: "Wise Saying" },
+    { text: "The best time to plant a tree was 20 years ago. The second best time is now. Do not let regret hold you back. It is never too late to start a new journey, learn a new skill, or chase a new dream. Start today, and your future self will thank you.", author: "Chinese Proverb", category: "Proverb" },
+    { text: "Do not judge each day by the harvest you reap but by the seeds that you plant. Some days will be hard, and you will not see immediate results. That is okay. Focus on the effort you are putting in and the habits you are building. The harvest will come at the right time.", author: "Robert Louis Stevenson", category: "Wise Saying" },
+    { text: "A wise man will make more opportunities than he finds. Do not sit around waiting for a lucky break. Get up, create your own path, and build the doors you want to walk through. Your initiative and creativity are your greatest tools.", author: "Francis Bacon", category: "Wise Saying" },
+    { text: "Your mind is a powerful thing. When you fill it with positive thoughts, your life will start to change. Stop focusing on what you lack and start focusing on what you have. Gratitude attracts more blessings. Train your mind to see the good in every situation.", author: "Unknown", category: "Wise Saying" },
+    { text: "The greatest glory in living lies not in never falling, but in rising every time we fall. Resilience is the most important trait you can develop. It is not about avoiding failure; it is about how quickly and effectively you bounce back.", author: "Nelson Mandela", category: "Wise Saying" },
+    { text: "You have power over your mind, not outside events. Realize this, and you will find strength. Stop trying to control everything that happens to you. Instead, focus on how you respond. Your reaction is the only thing you truly own.", author: "Marcus Aurelius", category: "Wise Saying" },
+    { text: "It is not that I am so smart, it is just that I stay with problems longer. Perseverance is often more valuable than raw talent. If you keep working at a problem, asking questions and trying new approaches, you will eventually find the solution.", author: "Albert Einstein", category: "Wise Saying" },
+    { text: "He who knows all the answers has not been asked all the questions. Never assume you know everything. There is always another perspective, a hidden detail, or a different way of looking at a situation. Stay curious and stay humble.", author: "Confucius", category: "Wise Saying" },
+    { text: "The truth is rarely pure and never simple. Life is complex, and people are multifaceted. Do not expect easy answers or perfect solutions. Learn to navigate the grey areas with nuance, patience, and a deep understanding of human nature.", author: "Oscar Wilde", category: "Wise Saying" },
+    { text: "Time is the wisest counselor of all. When you are facing a difficult decision or dealing with emotional pain, give it time. Time provides perspective, heals wounds, and reveals the truth. Do not rush the process of healing and understanding.", author: "Pericles", category: "Wise Saying" },
+    { text: "A wise person does at once, what a fool does at last. Both do the same thing; only at different times. Procrastination is a trap that steals your potential. Do what needs to be done immediately, and save yourself the stress and regret.", author: "Baltasar Gracian", category: "Wise Saying" },
+    { text: "Change is the law of life. And those who look only to the past or present are certain to miss the future. You must be willing to adapt and evolve. Clinging to the way things used to be will only leave you stagnant and left behind.", author: "John F. Kennedy", category: "Wise Saying" },
+    { text: "Wisdom is not a product of schooling but of the lifelong attempt to acquire it. You do not stop learning when you graduate. The most intelligent people are those who continue to read, observe, and ask questions every single day.", author: "Albert Einstein", category: "Wise Saying" },
+    { text: "The opinions of others should not dictate your reality. You must learn to trust your own judgment and follow your inner compass. When you give others the power to define you, you lose the ability to define yourself.", author: "Unknown", category: "Wise Saying" },
+    { text: "If you want to be happy, do not dwell on the past, do not worry about the future, focus on living fully in the present. The past is gone and the future is uncertain. The only moment you actually have is right now. Make the most of it.", author: "Roy T. Bennett", category: "Wise Saying" },
+    { text: "The unexamined life is not worth living. You must take time to reflect on your actions, your motivations, and your values. Are you living in alignment with who you want to be? If not, what changes do you need to make?", author: "Socrates", category: "Wise Saying" },
+    { text: "He who has a why to live can bear almost any how. When you have a deep, compelling purpose that drives you, you will find the strength to endure extreme hardship. Your purpose is your anchor in the storm.", author: "Friedrich Nietzsche", category: "Wise Saying" },
+    { text: "Patience is bitter, but its fruit is sweet. Good things take time to develop. Do not give up just because the results are not immediate. Keep working, keep waiting, and eventually, your patience will be richly rewarded.", author: "Jean Jacques Rousseau", category: "Wise Saying" },
+    { text: "The man who does not read has no advantage over the man who cannot read. Reading is a direct path to the minds of the greatest thinkers in history. It expands your vocabulary, enhances your empathy, and broadens your perspective.", author: "Mark Twain", category: "Wise Saying" },
+    { text: "You can never cross the ocean until you have the courage to lose sight of the shore. Fear will always be there, but you cannot let it dictate your actions. Take a leap of faith, and trust in your ability to handle whatever comes next.", author: "Christopher Columbus", category: "Wise Saying" },
+    { text: "Speak when you are angry and you will make the best speech you will ever regret. Emotions can be powerful, but unchecked anger leads to destruction. Learn to pause, take a deep breath, and wait until you are calm before speaking.", author: "Ambrose Bierce", category: "Wise Saying" },
+    { text: "Do not educate your child to be rich. Educate him to be happy, so when he grows up, he knows the value of things, not the price. True wealth is found in relationships, passion, and purpose, not just in a bank account.", author: "Unknown", category: "Wise Saying" }
+  ];
+
+  // Initialize database with reactions and comments structure
+  let quotes = JSON.parse(localStorage.getItem('mh_quotes_v10'));
+  
+  if (!quotes) {
+    quotes = defaultQuotes.map((q, index) => ({
+      id: index,
+      text: q.text,
+      author: q.author,
+      category: q.category,
+      reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 },
+      comments: []
+    }));
+    localStorage.setItem('mh_quotes_v10', JSON.stringify(quotes));
+  }
+
+  // 2. Navigation System
+  function navigate(pageId) {
+    document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+    
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.getElementById('nav-' + pageId).classList.add('active');
+
+    if (pageId === 'home') {
+      renderHomeQuotes();
+      generateQOTD();
+    }
+    if (pageId === 'quotes') {
+      filterQuotes('All', document.querySelector('.filter-btn'));
+    }
+    if (pageId === 'admin') {
+      updateAdminView();
+    }
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // 3. Helper function to generate the Quote Card HTML
+  function createQuoteCardHTML(quote) {
+    const safeReactions = quote.reactions || { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 };
+    
+    // Generate reaction buttons
+    const reactionsHTML = Object.entries(safeReactions).map(([emoji, count]) => `
+      <button class="reaction-btn" onclick="handleReaction(${quote.id}, '${emoji}')">
+        ${emoji} <span>${count}</span>
+      </button>
+    `).join('');
+
+    // Generate comments HTML
+    let commentsHTML = '';
+    if (quote.comments && quote.comments.length > 0) {
+      commentsHTML = quote.comments.map(c => `<div class="single-comment">${c}</div>`).join('');
+    } else {
+      commentsHTML = `<p style="font-size: 0.8rem; color: #94a3b8; text-align: center; margin: 0;">No comments yet. Be the first!</p>`;
+    }
+
+    return `
+      <div class="quote-category">${quote.category}</div>
+      <div class="quote-text">"${quote.text}"</div>
+      <div class="quote-author">by ${quote.author}</div>
+      
+      <div class="reaction-bar">
+        ${reactionsHTML}
+        <button class="comment-toggle" onclick="toggleComments(${quote.id})">
+          💬 Comments (${quote.comments ? quote.comments.length : 0})
+        </button>
+      </div>
+      
+      <div class="comments-section" id="comments-${quote.id}">
+        <div class="comment-list">
+          ${commentsHTML}
+        </div>
+        <div class="comment-input-box">
+          <input type="text" id="comment-input-${quote.id}" placeholder="Add a comment...">
+          <button onclick="addComment(${quote.id})">Post</button>
+        </div>
+      </div>
+    `;
+  }
+
+  // 4. Render Home Quotes
+  function renderHomeQuotes() {
+    const container = document.getElementById('home-quotes-container');
+    container.innerHTML = ''; 
+    
+    quotes.slice(0, 3).forEach(quote => {
+      const card = document.createElement('div');
+      card.className = 'quote-card';
+      card.innerHTML = createQuoteCardHTML(quote);
+      container.appendChild(card);
+    });
+  }
+
+  // 5. Generate Quote of the Day (Changes once a day, not on every refresh)
+  function generateQOTD() {
+    if(quotes.length === 0) return;
+    
+    // Calculate the current day of the year (1 to 365)
+    const now = new Date();
+    const start = new Date(now.getFullYear(), 0, 0);
+    const diff = (now - start) + ((start.getTimezoneOffset() - now.getTimezoneOffset()) * 60 * 1000);
+    const oneDay = 1000 * 60 * 60 * 24;
+    const dayOfYear = Math.floor(diff / oneDay);
+    
+    // Use the day of the year to pick a quote index
+    const dailyIndex = dayOfYear % quotes.length;
+    
+    const q = quotes[dailyIndex];
+    document.getElementById('qotd-text').innerText = '"' + q.text + '"';
+    document.getElementById('qotd-author').innerText = 'by ' + q.author;
+  }
+
+  // 6. Filter Quotes
+  function filterQuotes(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if(btn) btn.classList.add('active');
+
+    const container = document.getElementById('library-quotes-container');
+    container.innerHTML = '';
+
+    const filtered = category === 'All' ? quotes : quotes.filter(q => q.category === category);
+
+    if (filtered.length === 0) {
+      container.innerHTML = '<p style="text-align:center; width: 100%;">No quotes found in this category yet.</p>';
+      return;
+    }
+
+    filtered.forEach(quote => {
+      const card = document.createElement('div');
+      card.className = 'quote-card';
+      card.innerHTML = createQuoteCardHTML(quote);
+      container.appendChild(card);
+    });
+  }
+
+  // 7. Reaction Logic
+  function handleReaction(id, emoji) {
+    const quote = quotes.find(q => q.id === id);
+    if (quote) {
+      if (!quote.reactions) quote.reactions = { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 };
+      quote.reactions[emoji]++;
+      localStorage.setItem('mh_quotes_v10', JSON.stringify(quotes));
+      refreshActiveView();
+    }
+  }
+
+  // 8. Comment Logic
+  function toggleComments(id) {
+    const section = document.getElementById('comments-' + id);
+    if (section.style.display === 'flex') {
+      section.style.display = 'none';
+    } else {
+      section.style.display = 'flex';
+    }
+  }
+
+  function addComment(id) {
+    const input = document.getElementById('comment-input-' + id);
+    const text = input.value.trim();
+    
+    if (text) {
+      const quote = quotes.find(q => q.id === id);
+      if (quote) {
+        if (!quote.comments) quote.comments = [];
+        quote.comments.push(text);
+        localStorage.setItem('mh_quotes_v10', JSON.stringify(quotes));
+        refreshActiveView();
+        // Keep the comment section open for the specific quote
+        document.getElementById('comments-' + id).style.display = 'flex';
+      }
+    }
+  }
+
+  // Helper to refresh whichever page is currently active
+  function refreshActiveView() {
+    if (document.getElementById('page-home').classList.contains('active')) {
+      renderHomeQuotes();
+    }
+    if (document.getElementById('page-quotes').classList.contains('active')) {
+      const activeBtn = document.querySelector('.filter-btn.active');
+      const category = activeBtn ? activeBtn.innerText.replace('s', '').trim() : 'All';
+      filterQuotes(category === 'Inspiration' ? 'Inspiration' : category, activeBtn);
+    }
+  }
+
+  // 9. Admin Login Logic
+  function loginAdmin() {
+    const pass = document.getElementById('admin-password').value;
+    if (pass === 'admin123') {
+      document.getElementById('admin-login-view').style.display = 'none';
+      document.getElementById('admin-dashboard-view').style.display = 'block';
+      updateAdminView();
+    } else {
+      alert('Incorrect password! Try: admin123');
+    }
+  }
+
+  function logoutAdmin() {
+    document.getElementById('admin-password').value = '';
+    document.getElementById('admin-login-view').style.display = 'block';
+    document.getElementById('admin-dashboard-view').style.display = 'none';
+  }
+
+  // 10. Admin Add Quote
+  function addQuote() {
+    const text = document.getElementById('new-quote-text').value;
+    const author = document.getElementById('new-quote-author').value;
+    const category = document.getElementById('new-quote-category').value;
+
+    if (!text || !author) {
+      alert('Please fill in both the quote and the author.');
+      return;
+    }
+
+    const newId = quotes.length > 0 ? Math.max(...quotes.map(q => q.id)) + 1 : 0;
+    
+    quotes.unshift({ 
+      id: newId, 
+      text: text, 
+      author: author, 
+      category: category, 
+      reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 }, 
+      comments: [] 
+    });
+    
+    localStorage.setItem('mh_quotes_v10', JSON.stringify(quotes));
+
+    document.getElementById('new-quote-text').value = '';
+    document.getElementById('new-quote-author').value = '';
+
+    alert('Quote published successfully! It is now live on the website.');
+    updateAdminView();
+  }
+
+  // 11. Admin Delete Quote
+  function deleteQuote(id) {
+    if(confirm('Are you sure you want to delete this quote permanently?')) {
+      quotes = quotes.filter(q => q.id !== id);
+      localStorage.setItem('mh_quotes_v10', JSON.stringify(quotes));
+      updateAdminView();
+    }
+  }
+
+  // 12. Update Admin Dashboard List
+  function updateAdminView() {
+    const list = document.getElementById('admin-quotes-list');
+    list.innerHTML = '';
+    
+    if (quotes.length === 0) {
+      list.innerHTML = '<p>No quotes available.</p>';
+      return;
+    }
+
+    quotes.forEach((quote) => {
+      const item = document.createElement('div');
+      item.style.cssText = "border-bottom: 1px solid #e2e8f0; padding: 15px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px;";
+      item.innerHTML = `
+        <div>
+          <span style="font-size: 0.8rem; font-weight: bold; color: var(--accent); text-transform: uppercase;">${quote.category}</span>
+          <p style="font-size: 0.95rem; margin-bottom: 4px; font-weight: 500;">"${quote.text}"</p>
+          <b style="font-size: 0.85rem; color: var(--primary);">by ${quote.author}</b>
+        </div>
+        <button onclick="deleteQuote(${quote.id})" style="background: #ef4444; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold;">Delete</button>
+      `;
+      list.appendChild(item);
+    });
+  }
+
+  // Initialize the website on load
+  renderHomeQuotes();
+  generateQOTD();
+</script>
+</body>
+</html>
