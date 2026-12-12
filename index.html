@@ -681,14 +681,14 @@
     const userReaction = localStorage.getItem('reacted_' + quote.id);
     
     // Generate reaction buttons
-    const reactionsHTML = Object.entries(safeReactions).map(([emoji, count]) => {
-      const isActive = userReaction === emoji ? 'active-reaction' : '';
-      
-      return `
-        <button class="reaction-btn ${isActive}" onclick="handleReaction('${quote.id}', '${emoji}')">
-          ${emoji} <span>${count}</span>
-        </button>
-      `;
+   // Only show the Thumbs Up button
+const thumbsUpCount = safeReactions["👍"] || 0;
+const isActive = userReaction === "👍" ? 'active-reaction' : '';
+const reactionsHTML = `
+  <button class="reaction-btn ${isActive}" onclick="handleReaction('${quote.id}', '👍')">
+    👍 <span>${thumbsUpCount}</span>
+  </button>
+`;
     }).join('');
 
     // Generate comments HTML
