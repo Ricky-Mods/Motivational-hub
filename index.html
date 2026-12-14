@@ -6,7 +6,7 @@
 <title>Motivational Hub | Ignite Your Vision</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
   <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RYQ7TMZXDS"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -474,6 +474,7 @@ let currentLimit = 20;
 let unsubscribe = null;
 let allQuotesAdmin = [];
 let allQuotesQOTD = [];
+let adminFilter = 'All';
 
 async function seedDatabase() {
   const q = query(quotesCollection);
@@ -828,6 +829,56 @@ async function updateAdminView() {
     return;
   }
 
+  // --- 1. CALCULATE TOTALS BY CATEGORY ---
+  let totalInspiration = 0;
+  let totalWise = 0;
+  let totalProverb = 0;
+
+  allQuotesAdmin.forEach(q => {
+    if (q.category === 'Inspiration') totalInspiration++;
+    if (q.category === 'Wise Saying') totalWise++;
+    if (q.category === 'Proverb') totalProverb++;
+  });
+
+  // --- 2. BUILD STATS + FILTER BUTTONS ---
+  const statsHTML = `
+    <div style="margin-bottom: 25px; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+      
+      <div style="display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+        <div style="flex: 1; min-width: 100px;">
+          <h2 style="margin: 0; color: var(--primary); font-size: 2rem;">${allQuotesAdmin.length}</h2>
+          <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Total Quotes</p>
+        </div>
+        <div style="flex: 1; min-width: 100px;">
+          <h2 style="margin: 0; color: #f59e0b; font-size: 2rem;">${totalInspiration}</h2>
+          <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Inspiration</p>
+        </div>
+        <div style="flex: 1; min-width: 100px;">
+          <h2 style="margin: 0; color: #3b82f6; font-size: 2rem;">${totalWise}</h2>
+          <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Wise Sayings</p>
+        </div>
+        <div style="flex: 1; min-width: 100px;">
+          <h2 style="margin: 0; color: #10b981; font-size: 2rem;">${totalProverb}</h2>
+          <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Proverbs</p>
+        </div>
+      </div>
+
+      <div style="text-align: center; padding-top: 15px; border-top: 1px solid #e2e8f0;">
+        <p style="margin: 0 0 10px 0; font-size: 0.8rem; font-weight: bold; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px;">Filter / Group by Category</p>
+        <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+          <button onclick="setAdminFilter('All')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'All' ? 'background: var(--primary); color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">All</button>
+          <button onclick="setAdminFilter('Inspiration')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'Inspiration' ? 'background: #f59e0b; color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">Inspiration</button>
+          <button onclick="setAdminFilter('Wise Saying')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'Wise Saying' ? 'background: #3b82f6; color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">Wise Saying</button>
+          <button onclick="setAdminFilter('Proverb')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'Proverb' ? 'background: #10b981; color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">Proverb</button>
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  list.innerHTML = statsHTML;
+
+  // --- 3. FETCH THE CURRENT QOTD ---
   let currentQOTDId = null;
   try {
     const snap = await getDoc(doc(db, "settings", "qotd"));
@@ -836,27 +887,48 @@ async function updateAdminView() {
     console.error("Could not fetch QOTD status:", e);
   }
 
-  allQuotesAdmin.forEach((quote) => {
-    const isQOTD = quote.id === currentQOTDId;
-    const item = document.createElement('div');
-    item.style.cssText = `border-bottom: 1px solid #e2e8f0; padding: 15px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; ${isQOTD ? 'background: #f5f3ff; border-radius: 8px; padding: 15px;' : ''}`;
-    
-    item.innerHTML = `
-      <div style="flex: 1;">
-        <span style="font-size: 0.8rem; font-weight: bold; color: var(--accent); text-transform: uppercase;">${quote.category}</span>
-        ${isQOTD ? '<span style="background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-left: 8px; font-weight: bold;">★ CURRENT QOTD</span>' : ''}
-        <p style="font-size: 0.95rem; margin-bottom: 4px; font-weight: 500;">"${quote.text}"</p>
-        <b style="font-size: 0.85rem; color: var(--primary);">by ${quote.author}</b>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 6px;">
-        <button onclick="setAsQOTD('${quote.id}')" style="background: ${isQOTD ? '#10b981' : 'var(--primary)'}; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem; white-space: nowrap;">
-          ${isQOTD ? '✓ Currently QOTD' : '⭐ Set as QOTD'}
-        </button>
-        <button onclick="deleteQuote('${quote.id}')" style="background: #ef4444; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem;">Delete</button>
-      </div>
-    `;
-    list.appendChild(item);
+  // --- 4. DECIDE WHICH CATEGORIES TO SHOW ---
+  const categoriesToShow = adminFilter === 'All' 
+    ? ['Proverb', 'Wise Saying', 'Inspiration'] 
+    : [adminFilter];
+
+  // --- 5. RENDER GROUPED BY CATEGORY ---
+  categoriesToShow.forEach(cat => {
+    const group = allQuotesAdmin.filter(q => q.category === cat);
+    if (group.length === 0) return;
+
+    const heading = document.createElement('h3');
+    heading.style.cssText = 'margin: 25px 0 10px 0; padding: 8px 12px; background: var(--primary); color: white; border-radius: 8px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;';
+    heading.innerText = `${cat} (${group.length})`;
+    list.appendChild(heading);
+
+    group.forEach(quote => {
+      const isQOTD = quote.id === currentQOTDId;
+      const item = document.createElement('div');
+      item.style.cssText = `border-bottom: 1px solid #e2e8f0; padding: 15px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; ${isQOTD ? 'background: #f5f3ff; border-radius: 8px; padding: 15px;' : ''}`;
+      
+      item.innerHTML = `
+        <div style="flex: 1;">
+          <span style="font-size: 0.8rem; font-weight: bold; color: var(--accent); text-transform: uppercase;">${quote.category}</span>
+          ${isQOTD ? '<span style="background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-left: 8px; font-weight: bold;">★ CURRENT QOTD</span>' : ''}
+          <p style="font-size: 0.95rem; margin-bottom: 4px; font-weight: 500;">"${quote.text}"</p>
+          <b style="font-size: 0.85rem; color: var(--primary);">by ${quote.author}</b>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <button onclick="setAsQOTD('${quote.id}')" style="background: ${isQOTD ? '#10b981' : 'var(--primary)'}; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem; white-space: nowrap;">
+            ${isQOTD ? '✓ Currently QOTD' : '⭐ Set as QOTD'}
+          </button>
+          <button onclick="deleteQuote('${quote.id}')" style="background: #ef4444; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem;">Delete</button>
+        </div>
+      `;
+      list.appendChild(item);
+    });
   });
+}
+
+function setAdminFilter(category) {
+  adminFilter = category;
+  updateAdminView();
 }
 
 async function setAsQOTD(id) {
@@ -892,6 +964,7 @@ window.addQuote = addQuote;
 window.deleteQuote = deleteQuote;
 window.resetAllReactions = resetAllReactions;
 window.setAsQOTD = setAsQOTD;
+window.setAdminFilter = setAdminFilter;
 </script>
 </body>
   </html>
