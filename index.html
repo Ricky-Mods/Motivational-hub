@@ -281,690 +281,493 @@
   const db = getFirestore(app);
   const auth = getAuth(app);
 
-  const defaultQuotes = [{ text: "Your resilient spirit is the true catalyst for a massive transformation. Do not let temporary setbacks blind your clear vision. Instead, build your dreams with unwavering tenacity and create a legacy that outshines average living.", author: "Ricky", category: "Inspiration" },
-{ text: "The journey of a thousand miles begins with one courageous step. Do not let the unknown paralyze you, for the path will reveal itself as you walk. Trust your intuition, learn from your failures, and never be intimidated by the distance ahead.", author: "Lao Tzu", category: "Wise Saying" },
-{ text: "A calm sea never forged a strong sailor. You must survive the fierce storms of life to truly appreciate the bright morning of success. Embrace the difficult struggle, because it is the fire that tempers your soul into unbreakable steel.", author: "English Proverb", category: "Proverb" },
-{ text: "Triumph is temporary, and defeat is never the end. It is the dauntless courage to persevere through deep despair that ultimately defines your legacy. Every agonizing step forward is a bold declaration of your final destiny.", author: "Winston Churchill", category: "Inspiration" },
-{ text: "A dormant seed does not become a giant tree overnight. It demands deep patience and the nourishment of sunlight. Your dreams are no different. Nurture them with unwavering dedication, and they will eventually touch the sky.", author: "Ricky", category: "Proverb" },
-{ text: "Do not wander where the well trodden path goes. Go where there is no trail and carve your own lasting legacy. The greatest achievements in history came from those brave enough to step into the terrifying unknown.", author: "Ralph Waldo Emerson", category: "Wise Saying" },
-{ text: "A powerful river carves through solid rock, not through brute force, but through relentless persistence. To actualize your goals, you must show up every single day and push through the resistance. Consistency is the master key.", author: "African Proverb", category: "Proverb" },
-{ text: "Your time is profoundly limited, so do not waste it living a life dictated by others. Do not be imprisoned by rules that only exist in other people's minds. Have the audacity to follow your own heart and intuition.", author: "Steve Jobs", category: "Inspiration" },
-{ text: "A sharp axe is rendered useless without a strong arm to swing it. Your natural talents mean nothing without the tough discipline to use them daily. Hard work will always beat raw talent when talent refuses to labor.", author: "Ricky", category: "Proverb" },
-{ text: "The person who moves a mountain starts by carrying tiny stones. Never underestimate the power of small, steady efforts. A little progress every day compounds into monumental results over time.", author: "Chinese Proverb", category: "Proverb" },
-{ text: "Our deepest fear is not that we are inadequate. Our deepest fear is that we are powerful beyond measure. We ask ourselves, who am I to be brilliant, gorgeous, talented, and fabulous? Actually, who are you not to be?", author: "Marianne Williamson", category: "Inspiration" },
-{ text: "Silence is often the most powerful answer you can give to a fool. Protect your peace by choosing your battles carefully and ignoring the toxic noise. Your focus is a formidable weapon, do not let anyone take it.", author: "Ricky", category: "Wise Saying" },
-{ text: "Fall seven times, stand up eight. Failure is not the opposite of success, it is a vital part of it. Every time you fall, you learn a profound lesson that will help you win on the next try.", author: "Japanese Proverb", category: "Proverb" },
-{ text: "If you want to lift yourself up, lift up someone else. There is no better way to find your own purpose than by helping others find theirs. A candle loses nothing by lighting another candle. Your kindness will always return.", author: "Booker T. Washington", category: "Inspiration" },
-{ text: "Do not fear the slow pace of a person who refuses to stop. Consistency is the secret key that opens the heaviest doors of success. It does not matter how slowly you go, as long as you do not quit.", author: "Ricky", category: "Wise Saying" },
-{ text: "Knowledge is like a garden; if you do not water it, you cannot harvest it. You must never stop learning and evolving. Read books, ask questions, and seek new experiences. A hungry mind is the best tool for success.", author: "African Proverb", category: "Proverb" },
-{ text: "Doubt is a thief that steals your potential. Destroy it by focusing on what you can do and the battles you have already won. You are much stronger than the bad thoughts in your head.", author: "Suzy Kassem", category: "Inspiration" },
-{ text: "A strong and peaceful mind is a fortress. In a world full of distractions, the ability to stay calm, focused, and unbothered by drama is a true superpower.", author: "Ricky", category: "Wise Saying" },
-{ text: "He who asks a question is a fool for five minutes; he who does not ask remains a fool forever. Never be ashamed to ask for help. The smartest people in the room are always willing to learn from others.", author: "Chinese Proverb", category: "Proverb" },
-{ text: "You cannot swim for new horizons until you have the courage to lose sight of the shore. Growth demands leaving your comfort zone. If you want to see what you are truly capable of, you must take a bold risk.", author: "William Faulkner", category: "Inspiration" },
-{ text: "The deepest roots survive the strongest storms. Build your foundation on solid truth and hard work, and no challenge can pull you down. When life shakes you, your foundation will keep you standing.", author: "Ricky", category: "Proverb" },
-{ text: "The best time to plant a tree was 20 years ago. The second best time is now. Do not let regret hold you back. It is never too late to start a new journey, learn a new skill, or chase a new dream.", author: "Chinese Proverb", category: "Proverb" },
-{ text: "If you want to fly, you have to give up the things that weigh you down. This could be bad relationships, limiting beliefs, or the fear of judgment. You cannot rise high if you are carrying dead weight.", author: "Toni Morrison", category: "Inspiration" },
-{ text: "Your current struggle is just the training ground for your future empire. Do not quit when it gets hard; push harder because your breakthrough is closer than you think. The pain you feel today is building your strength.", author: "Ricky", category: "Inspiration" },
-{ text: "If you want to go fast, go alone. If you want to go far, go together. No one achieves massive success entirely on their own. Build a team, support each other, and work together towards a shared vision.", author: "African Proverb", category: "Proverb" },
-{ text: "It is during our darkest moments that we must focus to see the light. The human spirit is incredibly resilient. Even when everything seems lost, there is always a spark of hope. Hold onto it and let it guide you.", author: "Aristotle", category: "Inspiration" },
-{ text: "Fear is a silent thief that steals your dreams while you sleep. Wake up, take deliberate action, and chase your goals before the sun sets on another wasted day. You cannot wait for the fear to leave; you must act anyway.", author: "Ricky", category: "Inspiration" },
-{ text: "The fierce wind does not break the tree that bends. Flexibility is the key to survival and success. Be adaptable. When life changes direction, do not fight it. Adjust your sails and keep moving forward.", author: "African Proverb", category: "Proverb" },
-{ text: "If there is no struggle, there is no progress. Power gives up nothing without a demand. You have to fight for your dreams. The road to success is paved with challenges. Embrace the struggle, because it is the price of freedom.", author: "Frederick Douglass", category: "Inspiration" },
-{ text: "A clear vision is the compass that guides you through the fog of life. Without a destination in mind, you will wander aimlessly. Decide where you want to go, and let nothing stop you from getting there.", author: "Ricky", category: "Wise Saying" },
-{ text: "A wise man changes his mind, a fool never will. Being open to new information is a sign of intelligence, not weakness. If you learn something new that proves you were wrong, change your position. Growth requires humility.", author: "Spanish Proverb", category: "Proverb" },
-{ text: "You must be the change you wish to see in the world. Stop waiting for someone else to fix things. If you want to see more kindness, be kind. If you want to see justice, stand up for what is right.", author: "Mahatma Gandhi", category: "Inspiration" },
-{ text: "You cannot build a house on a weak foundation. Take time to strengthen your mind, your body, and your skills before you try to conquer the world. Good preparation is the key to lasting success.", author: "Ricky", category: "Proverb" },
-{ text: "Do not count your chickens before they hatch. Do not make plans based on guesses or celebrate a victory before it is actually secured. Stay grounded, stay focused, and wait until the outcome is guaranteed.", author: "English Proverb", category: "Proverb" },
-{ text: "Do not let yesterday take up too much of today. The past is a place to learn from, not a place to live. Learn from your mistakes, forgive yourself, and move on. Today is a new blank page.", author: "Will Rogers", category: "Inspiration" },
-{ text: "Do not seek approval from those who cannot understand your vision. Small minds will always try to pull down great people. Stand firm in your talent and let your success do all the talking.", author: "Ricky", category: "Wise Saying" },
-{ text: "The early bird catches the worm. Success often goes to those who are prepared and willing to put in the work before others even wake up. Be punctual, be diligent, and seize the opportunities that appear.", author: "English Proverb", category: "Proverb" },
-{ text: "The future belongs to those who believe in the beauty of their dreams. You must have a vision that is larger than your current circumstances. Let that vision pull you forward through the difficult times.", author: "Eleanor Roosevelt", category: "Inspiration" },
-{ text: "True wealth is not measured by how much money you have, but by the good impact you have on other people. Be kind, be generous, and leave a mark on the world that lasts long after you are gone.", author: "Ricky", category: "Wise Saying" },
-{ text: "Two heads are better than one. Teamwork is essential for solving complex problems. Do not try to do everything by yourself. Seek out the skills and perspectives of others to achieve a better outcome.", author: "English Proverb", category: "Proverb" },
-{ text: "It does not matter how slowly you go as long as you do not stop. Consistency is the secret ingredient to success. You will face setbacks, but keep putting one foot in front of the other.", author: "Confucius", category: "Inspiration" },
-{ text: "Your mindset is the most powerful tool you own. Fill it with hope, keep it steady with discipline, and push it forward with ambition. A strong mind can survive any storm and come out winning.", author: "Ricky", category: "Inspiration" },
-{ text: "Actions speak louder than words. Anyone can make promises or talk about their plans. But true character and commitment are revealed through steady, real actions. Let your results be the proof.", author: "English Proverb", category: "Proverb" },
-{ text: "Great things never come from comfort zones. You must be willing to challenge yourself and push beyond your limits. The magic happens when you step out into the unknown and trust your ability to figure things out.", author: "Unknown", category: "Inspiration" },
-{ text: "We create our own limits. When you realize that the walls holding you back are built by your own mind, you unlock the power to tear them down and step into a world of endless possibilities.", author: "Ricky", category: "Inspiration" },
-{ text: "Beauty is in the eye of the beholder. Do not let society define what is beautiful or valuable. Trust your own judgment and appreciate the unique qualities in yourself and others.", author: "English Proverb", category: "Proverb" },
-{ text: "The only way to do great work is to love what you do. If you have not found it yet, keep looking. Do not settle. As with all matters of the heart, you will know when you find it.", author: "Steve Jobs", category: "Inspiration" },
-{ text: "Endurance is the secret weapon of highly successful people. In a world where everyone wants quick results, those who keep going through the tough times are the ones who win the prize.", author: "Ricky", category: "Wise Saying" },
-{ text: "Better late than never. While it is always best to be on time, it is far better to accomplish something late than to never do it at all. Do not let a late start stop you from starting.", author: "English Proverb", category: "Proverb" },
-{ text: "Believe you can and you are halfway there. The power of a positive mindset cannot be overstated. Your thoughts shape your reality. If you believe you will overcome challenges, you are already on the path to victory.", author: "Theodore Roosevelt", category: "Inspiration" },
-{ text: "Your words have the power to build or destroy. Speak with purpose, be clear, and fill your conversations with hope. A controlled tongue is the sign of a truly smart person.", author: "Ricky", category: "Wise Saying" },
-{ text: "Birds of a feather flock together. The people you choose to surround yourself with will significantly impact your mindset and your future. Choose your friends wisely, and ensure they lift you up.", author: "English Proverb", category: "Proverb" },
-{ text: "The best and most beautiful things in the world cannot be seen or touched; they must be felt with the heart. Material wealth will fade, but the love and kindness you share will last forever.", author: "Helen Keller", category: "Inspiration" },
-{ text: "Do not let comfort steal the excitement of trying new things. Growth requires you to step bravely into the unknown, trusting that your inner strength will catch you if you fall.", author: "Ricky", category: "Inspiration" },
-{ text: "Do not put all your eggs in one basket. Diversify your efforts and your resources. Do not rely on a single source of income or one skill for your entire well being. Spread your risk.", author: "English Proverb", category: "Proverb" },
-{ text: "You miss 100% of the shots you do not take. The only guaranteed failure is the one you do not attempt. Take the shot. Even if you miss, you will learn and grow. The regret of not trying is far worse.", author: "Wayne Gretzky", category: "Inspiration" },
-{ text: "Time is the only thing you cannot get back. Spend it wisely on things that build your knowledge, protect your health, and push your purpose forward. Waste time, and you waste your life.", author: "Ricky", category: "Wise Saying" },
-{ text: "Every cloud has a silver lining. Even in the darkest situations, there is always something positive to be found. Look for the lesson or the hidden opportunity. Optimism is a choice.", author: "English Proverb", category: "Proverb" },
-{ text: "What lies behind us and what lies before us are tiny matters compared to what lies within us. You possess an inner strength that is far greater than any obstacle you will face.", author: "Ralph Waldo Emerson", category: "Inspiration" },
-{ text: "To earn respect, you must first show honesty and responsibility. The true test of a person is not how they act when they win, but how they behave when they lose.", author: "Ricky", category: "Wise Saying" },
-{ text: "Honesty is the best policy. While a lie might seem easier in the short term, it always creates a tangled web of problems. The truth is the foundation of trust, and trust is essential for a good life.", author: "English Proverb", category: "Proverb" },
-{ text: "Real change happens one step at a time. You do not have to change your entire life overnight. Start small. Do one thing differently today. Build a healthy habit. Make one better choice.", author: "Ruth Bader Ginsburg", category: "Inspiration" },
-{ text: "Doubt is a thief that steals your potential. Destroy it by focusing on what you can do and the battles you have already won. You are much stronger than the bad thoughts in your head.", author: "Ricky", category: "Inspiration" },
-{ text: "If it is not broken, do not fix it. Sometimes we overcomplicate things by trying to improve a system that is already working perfectly. Recognize when it is best to leave things alone.", author: "English Proverb", category: "Proverb" },
-{ text: "In the middle of difficulty lies opportunity. When things get tough, do not look for the exit. Look for the lesson. The greatest breakthroughs often happen during the most challenging times.", author: "Albert Einstein", category: "Inspiration" },
-{ text: "A strong mind is a peaceful place. In a world full of distractions, the ability to stay calm, focused, and unbothered by drama is a real superpower.", author: "Ricky", category: "Wise Saying" },
-{ text: "Practice makes perfect. The only way to master a skill is through repetition and dedicated effort. Do not expect to be excellent at something the first time you try it. Commit to the process.", author: "English Proverb", category: "Proverb" },
-{ text: "Do what you can, with what you have, where you are. You do not need to wait for the perfect resources or conditions. Start right now, with whatever you have, and make the most of it.", author: "Theodore Roosevelt", category: "Inspiration" },
-{ text: "Do not make yourself smaller to fit into places you have outgrown. If a room cannot handle your brilliance, you must leave and build your own stage where you belong.", author: "Ricky", category: "Inspiration" },
-{ text: "The pen is mightier than the sword. Ideas, words, and diplomacy have a far greater and more lasting impact than violence. Use your voice and your mind to solve problems.", author: "English Proverb", category: "Proverb" },
-{ text: "The only person you are destined to become is the person you decide to be. Your past does not dictate your future. Make a choice today to become the best version of yourself, and take action.", author: "Ralph Waldo Emerson", category: "Inspiration" },
-{ text: "Mastery comes from repeating the basics until you cannot get them wrong. Do not hate the boring work; those are the brush strokes that paint the masterpiece of your future. Greatness is a habit.", author: "Ricky", category: "Wise Saying" },
-{ text: "You can lead a horse to water, but you cannot make it drink. You can offer someone advice, provide resources, or show a better way, but you cannot force them to take action. Change must come from within.", author: "English Proverb", category: "Proverb" },
-{ text: "If you want to achieve greatness, stop asking for permission. The world does not owe you anything, but you owe it to yourself to pursue your dreams with strong determination. Forge your own path.", author: "Unknown", category: "Inspiration" },
-{ text: "Embrace the challenges you face, because they are testing how badly you want your dreams. The easy path leads to average results; the hard path leads to amazing success.", author: "Ricky", category: "Inspiration" },
-{ text: "A picture is worth a thousand words. Visual communication is incredibly powerful. Sometimes, an image or a demonstration can convey a complex idea much faster than a long explanation.", author: "English Proverb", category: "Proverb" },
-{ text: "Failure is the opportunity to begin again more intelligently. Do not be ashamed of your mistakes. Instead, use them as data. Analyze what went wrong, adjust your approach, and try again.", author: "Henry Ford", category: "Inspiration" },  
-{ text: "How you see the world shapes your reality. If you look for opportunities, your mind will find them. We always find exactly what we train our brains to look for.", author: "Ricky", category: "Wise Saying" },
-{ text: "All that glitters is not gold. Appearances can be deceiving. Just because something looks shiny or successful on the outside does not mean it is valuable on the inside. Look beyond the surface.", author: "English Proverb", category: "Proverb" },
-{ text: "The secret of getting ahead is getting started. The hardest part of any task is the first step. Once you overcome the initial friction and start moving, momentum will carry you forward.", author: "Mark Twain", category: "Inspiration" },
-{ text: "The biggest tragedy is not failing, but never trying because you were afraid of what others might think. Be bold, make some noise, and let your impact be loud and clear.", author: "Ricky", category: "Inspiration" },
-{ text: "Do not bite the hand that feeds you. Be grateful and respectful to the people who support you or provide you with opportunities. Biting the hand that helps you is a quick way to lose that support.", author: "English Proverb", category: "Proverb" },
-{ text: "The mind is everything. What you think, you become. Guard your thoughts carefully. If you dwell on negative, limiting thoughts, you will create a negative, limited reality.", author: "Buddha", category: "Inspiration" },
-{ text: "Train your mind to find hidden opportunities in every crisis. Where average people see a wall, great people see a door. You must learn to see beyond the obvious.", author: "Ricky", category: "Wise Saying" },
-{ text: "If you want something done right, do it yourself. While delegation is important, sometimes it is faster and more reliable to take personal responsibility for a critical task.", author: "English Proverb", category: "Proverb" },
-{ text: "You have to learn the rules of the game. And then you have to play better than anyone else. There is no shortcut to success. You must put in the time and learn your craft.", author: "Albert Einstein", category: "Inspiration" },
-{ text: "True freedom is the courage to live life on your own terms. Reject the expectations of society. Your life is a blank canvas; paint a picture of purpose, passion, and total independence.", author: "Ricky", category: "Inspiration" },
-{ text: "Make hay while the sun shines. Take advantage of good conditions when they present themselves. Opportunities are often fleeting, so you must be prepared to act quickly.", author: "English Proverb", category: "Proverb" },
-{ text: "Do not watch the clock. Do what it does. Keep going. Time is constantly moving forward, and so should you. Focus on your mission and keep pushing forward.", author: "Sam Levenson", category: "Inspiration" },
-{ text: "Do not confuse being busy with making progress. It is possible to run around all day and achieve nothing. Match your actions with a clear plan so every step moves you forward.", author: "Ricky", category: "Wise Saying" },
-{ text: "Too many cooks spoil the broth. When there are too many people trying to manage a project without clear direction, it can lead to confusion and failure. Establish clear leadership.", author: "English Proverb", category: "Proverb" },
-{ text: "The pain you feel today will be the strength you feel tomorrow. Nothing in life is wasted if you use it as fuel for your growth. Your struggles are shaping you into a warrior.", author: "Unknown", category: "Inspiration" },
-{ text: "Your legacy is not about what you collected, but what you gave away. Pour your time into others. Teach, help, and lift up people who cannot pay you back, because that is true wealth.", author: "Ricky", category: "Wise Saying" },
-{ text: "You cannot make an omelet without breaking a few eggs. Significant achievements often require sacrifice and disruption. To create something new and better, you sometimes have to take calculated risks.", author: "English Proverb", category: "Proverb" },
-{ text: "Everything you have ever wanted is on the other side of fear. Fear is the boundary line that separates mediocrity from greatness. To achieve your dreams, you must be willing to face your fears head on.", author: "George Addair", category: "Inspiration" },
-{ text: "Build the inner strength to handle the unexpected storms of life. You cannot control the weather, but you can control your reaction to it. Master your emotions to master your future.", author: "Ricky", category: "Wise Saying" },
-{ text: "A chain is only as strong as its weakest link. In any team, the weakest member determines the overall strength. Identify your weak points and work to strengthen them.", author: "English Proverb", category: "Proverb" },
-{ text: "Your limitation is only your imagination. The only boundaries that truly exist are the ones you create in your own mind. Expand your imagination, and you expand your reality.", author: "Unknown", category: "Inspiration" },
-{ text: "You are still growing, but do not use that as an excuse to do nothing. Accept your flaws, but aggressively work on them. The only version of you that matters is the one you are trying to become.", author: "Ricky", category: "Inspiration" },
-{ text: "Do not judge a book by its cover. Do not form opinions about people or things based purely on outward appearances. Take the time to understand the character and the underlying reality.", author: "English Proverb", category: "Proverb" },
-{ text: "Push yourself, because no one else is going to do it for you. You are your own greatest advocate and your own toughest coach. Take responsibility for your life and demand excellence from yourself.", author: "Unknown", category: "Inspiration" },
-{ text: "When you want to quit, remember how much you have already sacrificed to get here. The hardest part of the journey is often right before the breakthrough. Hold on, and push a little harder.", author: "Ricky", category: "Inspiration" },
-{ text: "The grass is always greener on the other side of the fence. We often think others have it better than we do, but we are usually just seeing the highlights of their lives. Appreciate what you have.", author: "English Proverb", category: "Proverb" },
-{ text: "Great things never come from comfort zones. The magic you are looking for is in the work you are avoiding. Do the hard things, have the difficult conversations, and take the risks.", author: "Unknown", category: "Inspiration" },
-{ text: "Do not allow the toxic opinions of those who gave up on their own dreams to pollute your vision. Protect your energy, curate your circle, and surround yourself with people who inspire you.", author: "Ricky", category: "Wise Saying" },
-{ text: "Strike while the iron is hot. When an opportunity arises, or when you have the momentum to act, do it immediately. Delaying action can cause you to miss the perfect moment.", author: "English Proverb", category: "Proverb" },
-{ text: "Dream it. Wish it. Do it. Having a dream is the first step, but it is absolutely useless without action. You must translate your desires into measurable goals and then execute.", author: "Unknown", category: "Inspiration" },
-{ text: "The most potent weapon against fear and anxiety is focused action. Fear thrives when you do nothing. The moment you take a step forward, the shadows begin to retreat and clarity will follow.", author: "Ricky", category: "Inspiration" },
-{ text: "There is no smoke without fire. Rumors and suspicions usually have some basis in reality. If multiple people are talking about a problem, there is likely some truth to it. Investigate rather than ignore.", author: "English Proverb", category: "Proverb" },
-{ text: "Success does not just find you. You have to go out and get it. It is not going to fall into your lap. You must be proactive, relentless, and resilient. Chase your goals with a ferocity that cannot be ignored.", author: "Unknown", category: "Inspiration" },
-{ text: "True greatness is a lonely journey. You must hold yourself to a standard that others may not understand. You have to be your own toughest coach and your biggest supporter.", author: "Ricky", category: "Wise Saying" },
-{ text: "You scratch my back and I will scratch yours. Reciprocity is an important part of human relationships. If you help others achieve their goals, they will usually be willing to help you achieve yours.", author: "English Proverb", category: "Proverb" },
-{ text: "The harder you work for something, the greater you will feel when you achieve it. There is a unique joy and profound satisfaction in reaping the rewards of your own hard labor.", author: "Unknown", category: "Inspiration" },
-{ text: "Life is a maze, not a straight line. You will hit dead ends and have to turn around. But if you keep your eyes on the prize, every wrong turn just teaches you a better way to reach the finish line.", author: "Ricky", category: "Proverb" },
-{ text: "Do not cross the bridge until you come to it. Do not waste time worrying about problems that have not yet occurred. Deal with the present moment. If the problem arises, you will handle it then.", author: "English Proverb", category: "Proverb" },
-{ text: "Do not stop when you are tired. Stop when you are done. Fatigue is temporary, but the regret of quitting is permanent. Dig deep, find your inner strength, and push through to the finish line.", author: "Unknown", category: "Inspiration" },
-{ text: "Do not chase the temporary praise of the crowd. Instead, seek the quiet approval of your own heart. When you know you gave your absolute best, that feeling is all the reward you need.", author: "Ricky", category: "Wise Saying" },
-{ text: "The squeaky wheel gets the grease. If you want your needs addressed, you must speak up and make yourself heard. Suffering in silence will not get you what you want. Advocate for yourself.", author: "English Proverb", category: "Proverb" },
-{ text: "Wake up with determination. Go to bed with satisfaction. Start your day with a clear plan and a fierce commitment to your goals. At the end of the day, take pride in knowing you gave it your all.", author: "Unknown", category: "Inspiration" },
-{ text: "Your mind is like a garden. If you do not plant good thoughts, bad ones will grow automatically. Water your mind with hope, discipline, and ambition every single day.", author: "Ricky", category: "Proverb" },
-{ text: "A rolling stone gathers no moss. If you are constantly moving and changing direction, you may never build deep roots or lasting success. Find a balance between movement and commitment.", author: "English Proverb", category: "Proverb" },
-{ text: "Do something today that your future self will thank you for. Every choice you make today is a seed planted for tomorrow. Make wise investments in your health, your education, and your relationships.", author: "Sean Patrick Flanery", category: "Inspiration" },
-{ text: "The ultimate show of power is self control. The ability to stay calm when provoked, to listen more than you speak, and to act only when the time is right, is the sign of a true master.", author: "Ricky", category: "Wise Saying" },
-{ text: "Better safe than sorry. Taking a cautious approach is usually wiser than taking a risky gamble and suffering the consequences. Think ahead, weigh the risks, and protect yourself.", author: "English Proverb", category: "Proverb" },
-{ text: "Little things make big days. Do not underestimate the power of small, positive habits. A small act of kindness, a few minutes of reading, or a brief workout can compound into massive results.", author: "Unknown", category: "Inspiration" },
-{ text: "You are the only author of your life story. Do not give the pen to anyone else. Take control of your choices and write a story of winning, strength, and the endless pursuit of greatness.", author: "Ricky", category: "Inspiration" },
-{ text: "A leopard cannot change its spots. Core habits are extremely difficult to change. Do not expect someone to completely alter who they are, especially if they are set in their ways. Be realistic about people.", author: "English Proverb", category: "Proverb" },
-{ text: "It is going to be hard, but hard does not mean impossible. Everything worth having requires effort. The difficulty of the task is what makes the reward so sweet. Do not give up.", author: "Unknown", category: "Inspiration" },
-{ text: "Do not allow the toxic opinions of those who have surrendered their own ambitions to pollute your vision. Protect your energy and surround yourself with people who inspire you.", author: "Ricky", category: "Wise Saying" },
-{ text: "Many hands make light work. When a group of people come together to share the burden, the task becomes much easier and faster to complete. Teamwork can overcome the most overwhelming challenges.", author: "English Proverb", category: "Proverb" },
-{ text: "Do not wait for opportunity. Create it. The world is not going to hand you success on a silver platter. You must be resourceful, innovative, and bold enough to build your own doors.", author: "George Bernard Shaw", category: "Inspiration" },
-{ text: "The most potent weapon against anxiety is deliberate, focused action. Fear thrives in inactivity. The moment you take a step forward, the shadows begin to retreat and clarity will inevitably follow.", author: "Ricky", category: "Inspiration" },
-{ text: "The road to hell is paved with good intentions. It is not enough to simply mean well. If you do not follow through with action, your good intentions are worthless. Focus on actual results.", author: "English Proverb", category: "Proverb" },
-{ text: "The key to success is to focus on goals, not obstacles. If you spend all your time staring at the wall, you will never see the door. Keep your eyes fixed on the prize and navigate around the barriers.", author: "Brian Tracy", category: "Inspiration" },
-{ text: "True excellence is a solitary pursuit. It requires you to hold yourself to a standard of perfection that others may not understand. You must be your own fiercest critic and your most dedicated coach.", author: "Ricky", category: "Wise Saying" },
-{ text: "Absence makes the heart grow fonder. Sometimes, spending time apart can help you truly appreciate the people who are important to you. Distance can provide clarity and deepen connection.", author: "English Proverb", category: "Proverb" },
-{ text: "You do not have to be great to start, but you have to start to be great. Perfectionism is the enemy of progress. Embrace the messy beginning. Take that first clumsy step.", author: "Zig Ziglar", category: "Inspiration" },
-{ text: "Life is a labyrinth, not a straight line. You will encounter dead ends and abrupt turns. But if you maintain your focus on the destination, every detour becomes an opportunity to learn.", author: "Ricky", category: "Inspiration" },
-{ text: "Necessity is the mother of invention. When you are faced with a difficult problem or a lack of resources, your creativity will be forced to find a solution. Hardship births brilliant innovations.", author: "English Proverb", category: "Proverb" },
-{ text: "If you are working on something that you really care about, you do not have to be pushed. The vision pulls you. When you are aligned with your true purpose, discipline becomes effortless.", author: "Steve Jobs", category: "Inspiration" },
-{ text: "Do not chase the fleeting applause of the crowd. Instead, seek the profound, silent approval of your own conscience. When you know you gave your absolute best, that is enough.", author: "Ricky", category: "Wise Saying" },
-{ text: "Do not throw the baby out with the bathwater. When making changes, be careful not to accidentally lose the good, valuable things in the process. Evaluate carefully before you eliminate.", author: "English Proverb", category: "Proverb" },
-{ text: "The best way to predict the future is to create it. Stop sitting around waiting to see what happens. Take control of the steering wheel and drive yourself toward the destination you desire.", author: "Peter Drucker", category: "Inspiration" },
-{ text: "Your mind is a fertile garden. If you do not proactively plant seeds of positivity and ambition, weeds of doubt and fear will grow. Tend to your mental garden with vigilance.", author: "Ricky", category: "Inspiration" },
-{ text: "A bad workman always blames his tools. If you are not getting the results you want, look in the mirror first. Do not blame your circumstances or other people. Take responsibility and improve.", author: "English Proverb", category: "Proverb" },
-{ text: "Do not be afraid to give up the good to go for the great. Sometimes we settle for things that are comfortable, missing out on the extraordinary things waiting for us if we just had the courage.", author: "John D. Rockefeller", category: "Inspiration" },
-{ text: "The ultimate manifestation of power is restraint. The ability to remain calm under extreme pressure, to listen more than you speak, and to act only when the time is right, is the mark of a true master.", author: "Ricky", category: "Wise Saying" },
-{ text: "The apple does not fall far from the tree. Children often inherit the characteristics and values of their parents. Consider the influence of your upbringing and actively choose what you want to carry forward.", author: "English Proverb", category: "Proverb" },
-{ text: "A goal is a dream with a deadline. Writing down your goals and setting a specific timeframe transforms them from vague wishes into actionable targets. This simple act holds you accountable.", author: "Napoleon Hill", category: "Inspiration" },
-{ text: "You are the sole author of your existence. Do not hand the pen to anyone else. Take absolute ownership of your life, and write a story of triumph, resilience, and a relentless pursuit of the extraordinary.", author: "Ricky", category: "Inspiration" },
-{ text: "The distance between dreams and reality is called action. You can dream as big as you want, but if you do not take the necessary steps, it will remain a fantasy. Close the gap with effort.", author: "Unknown", category: "Inspiration" },
-{ text: "The harder the conflict, the more glorious the triumph. What we obtain too cheap, we esteem too lightly. The struggles you face right now are making you stronger and making your victory meaningful.", author: "Thomas Paine", category: "Wise Saying" },
-{ text: "Be careful who you trust. Salt and sugar look the same. Not everyone who smiles at you is your friend, and not everyone who criticizes you is your enemy. Observe people's actions.", author: "Unknown", category: "Wise Saying" },
-{ text: "A person who never made a mistake never tried anything new. You have to be willing to fail if you want to innovate. Mistakes are simply the cost of doing business in the realm of progress.", author: "Albert Einstein", category: "Wise Saying" },
-{ text: "Silence is a source of great strength. You do not always need to explain yourself, defend your choices, or participate in every argument. Sometimes, the most powerful response is a calm silence.", author: "Lao Tzu", category: "Wise Saying" },
-{ text: "The mind is like water. When it is turbulent, it is difficult to see. When it is calm, everything becomes clear. Practice mindfulness to quiet your mind. Clarity and wisdom emerge from stillness.", author: "Prasad Mahes", category: "Wise Saying" },
-{ text: "Do not spoil what you have by desiring what you have not; remember that what you now have was once among the things you only hoped for. Practice gratitude daily.", author: "Epicurus", category: "Wise Saying" },
-{ text: "A friend to all is a friend to none. It is better to have a few deep, meaningful relationships than a hundred shallow ones. Invest your time in people who truly care about you.", author: "Aristotle", category: "Wise Saying" },
-{ text: "Knowledge speaks, but wisdom listens. Being intelligent is not just about having the right answers; it is also about knowing when to shut up and listen to the experiences of others.", author: "Jimi Hendrix", category: "Wise Saying" },
-{ text: "Happiness depends upon ourselves. Do not expect other people or external circumstances to make you happy. Happiness is an inside job. It is a choice you make every single day.", author: "Aristotle", category: "Wise Saying" },
-{ text: "The only person you should try to be better than is the person you were yesterday. Stop comparing yourself to others. Everyone is on their own journey. Focus on your own growth.", author: "Unknown", category: "Wise Saying" },
-{ text: "It is better to be hated for what you are than to be loved for what you are not. Authenticity is the highest form of self respect. Do not change yourself to fit into someone else's box.", author: "Andre Gide", category: "Wise Saying" },
-{ text: "A wise man once said nothing. Sometimes, observing a situation and keeping your thoughts to yourself is the smartest move. Not every situation requires your input or your opinion.", author: "Unknown", category: "Wise Saying" },
-{ text: "The best time to plant a tree was 20 years ago. The second best time is now. Do not let regret hold you back. It is never too late to start a new journey, learn a new skill, or chase a new dream.", author: "Chinese Proverb", category: "Proverb" },
-{ text: "Do not judge each day by the harvest you reap but by the seeds that you plant. Some days you will not see immediate results. Focus on the effort and the habits you are building.", author: "Robert Louis Stevenson", category: "Wise Saying" },
-{ text: "A wise man will make more opportunities than he finds. Do not sit around waiting for a lucky break. Get up, create your own path, and build the doors you want to walk through.", author: "Francis Bacon", category: "Wise Saying" },
-{ text: "Your mind is a powerful thing. When you fill it with positive thoughts, your life will start to change. Stop focusing on what you lack and start being grateful for what you have.", author: "Unknown", category: "Wise Saying" },
-{ text: "The greatest glory in living lies not in never falling, but in rising every time we fall. Resilience is the most important trait you can develop. It is about how quickly you bounce back.", author: "Nelson Mandela", category: "Wise Saying" },
-{ text: "You have power over your mind, not outside events. Realize this, and you will find strength. Stop trying to control everything that happens. Instead, focus on how you respond.", author: "Marcus Aurelius", category: "Wise Saying" },
-{ text: "It is not that I am so smart, it is just that I stay with problems longer. Perseverance is often more valuable than raw talent. If you keep working at a problem, you will eventually find the solution.", author: "Albert Einstein", category: "Wise Saying" },
-{ text: "He who knows all the answers has not been asked all the questions. Never assume you know everything. There is always another perspective or a different way of looking at a situation.", author: "Confucius", category: "Wise Saying" },
-{ text: "The truth is rarely pure and never simple. Life is complex. Do not expect easy answers or perfect solutions. Learn to navigate the grey areas with patience and understanding.", author: "Oscar Wilde", category: "Wise Saying" },
-{ text: "Time is the wisest counselor of all. When you are facing a difficult decision or dealing with pain, give it time. Time provides perspective, heals wounds, and reveals the truth.", author: "Pericles", category: "Wise Saying" },
-{ text: "A wise person does at once, what a fool does at last. Both do the same thing; only at different times. Procrastination is a trap. Do what needs to be done immediately.", author: "Baltasar Gracian", category: "Wise Saying" },
-{ text: "Change is the law of life. And those who look only to the past or present are certain to miss the future. You must be willing to adapt and evolve, or you will be left behind.", author: "John F. Kennedy", category: "Wise Saying" },
-{ text: "Wisdom is not a product of schooling but of the lifelong attempt to acquire it. You do not stop learning when you graduate. The most intelligent people continue to read and ask questions every day.", author: "Albert Einstein", category: "Wise Saying" },
-{ text: "The opinions of others should not dictate your reality. You must learn to trust your own judgment and follow your inner compass. When you give others the power to define you, you lose yourself.", author: "Unknown", category: "Wise Saying" },
-{ text: "If you want to be happy, do not dwell on the past, do not worry about the future, focus on living fully in the present. The only moment you actually have is right now.", author: "Roy T. Bennett", category: "Wise Saying" },
-{ text: "The unexamined life is not worth living. You must take time to reflect on your actions and your values. Are you living in alignment with who you want to be?", author: "Socrates", category: "Wise Saying" },
-{ text: "He who has a why to live can bear almost any how. When you have a deep purpose that drives you, you will find the strength to endure extreme hardship. Your purpose is your anchor.", author: "Friedrich Nietzsche", category: "Wise Saying" },
-{ text: "Patience is bitter, but its fruit is sweet. Good things take time to develop. Do not give up just because the results are not immediate. Keep working, and eventually, you will be rewarded.", author: "Jean Jacques Rousseau", category: "Wise Saying" },
-{ text: "The man who does not read has no advantage over the man who cannot read. Reading is a direct path to the minds of the greatest thinkers in history. It expands your mind.", author: "Mark Twain", category: "Wise Saying" },
-{ text: "You can never cross the ocean until you have the courage to lose sight of the shore. Fear will always be there, but you cannot let it dictate your actions. Take a leap of faith.", author: "Christopher Columbus", category: "Wise Saying" },
-{ text: "Speak when you are angry and you will make the best speech you will ever regret. Unchecked anger leads to destruction. Learn to pause, take a deep breath, and wait until you are calm.", author: "Ambrose Bierce", category: "Wise Saying" },
-{ text: "Do not educate your child to be rich. Educate him to be happy, so when he grows up, he knows the value of things, not the price. True wealth is found in relationships and purpose.", author: "Unknown", category: "Wise Saying" }
-];
+  const quotesCollection = collection(db, "quotes");
+  let quotes = [];
+  let currentLimit = 20;
+  let unsubscribe = null;
+  let allQuotesAdmin = [];
+  let allQuotesQOTD = [];
+  let adminFilter = 'All';
 
-const quotesCollection = collection(db, "quotes");
-let quotes = [];
-let currentLimit = 20;
-let unsubscribe = null;
-let allQuotesAdmin = [];
-let allQuotesQOTD = [];
-let adminFilter = 'All';
+  // Seeding is disabled — all quotes are now managed via the Admin Panel and stored in Firestore.
+  async function seedDatabase() {
+    console.log("Seeding is disabled. Quotes are managed via Admin Panel.");
+  }
 
-async function seedDatabase() {
-  const q = query(quotesCollection);
-  const snapshot = await getDocs(q);
-  if (snapshot.empty) {
-    console.log("Seeding database with default quotes...");
-    for (const quote of defaultQuotes) {
+  function listenToDatabase() {
+    if (unsubscribe) unsubscribe();
+    const q = query(quotesCollection, orderBy("timestamp", "desc"), limit(currentLimit));
+    unsubscribe = onSnapshot(q, (snapshot) => {
+      quotes = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      const loadMoreBtn = document.getElementById('load-more-container');
+      if (loadMoreBtn) {
+        loadMoreBtn.style.display = (snapshot.size < currentLimit) ? 'none' : 'block';
+      }
+      if (document.getElementById('page-home').classList.contains('active')) {
+        renderHomeQuotes();
+      }
+      if (document.getElementById('page-quotes').classList.contains('active')) {
+        const activeBtn = document.querySelector('.filter-btn.active');
+        const category = activeBtn ? activeBtn.innerText.replace('s', '').trim() : 'All';
+        filterQuotes(category === 'Inspiration' ? 'Inspiration' : category, activeBtn);
+      }
+    });
+  }
+
+  function loadMoreQuotes() {
+    currentLimit += 20;
+    listenToDatabase();
+  }
+
+  async function fetchFullDatabaseForAdminAndQOTD() {
+    const q = query(quotesCollection, orderBy("timestamp", "desc"));
+    const snapshot = await getDocs(q);
+    allQuotesAdmin = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+    if (document.getElementById('page-admin').classList.contains('active')) {
+      updateAdminView();
+    }
+    allQuotesQOTD = [...allQuotesAdmin];
+    await generateQOTD();
+  }
+
+  async function init() {
+    await seedDatabase();
+    listenToDatabase();
+    await fetchFullDatabaseForAdminAndQOTD();
+  }
+  init();
+
+  function navigate(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById('page-' + pageId).classList.add('active');
+    document.getElementById('nav-' + pageId).classList.add('active');
+
+    if (pageId === 'home') {
+      renderHomeQuotes();
+      generateQOTD();
+    }
+    if (pageId === 'quotes') {
+      listenToDatabase();
+      filterQuotes('All', document.querySelector('.filter-btn'));
+    }
+    if (pageId === 'admin') {
+      fetchFullDatabaseForAdminAndQOTD();
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function createQuoteCardHTML(quote) {
+    const safeReactions = quote.reactions || { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 };
+    const userReaction = localStorage.getItem('reacted_' + quote.id);
+    const reactionsHTML = Object.entries(safeReactions).map(([emoji, count]) => {
+      const isActive = userReaction === emoji ? 'active-reaction' : '';
+      const isLocked = userReaction && userReaction !== emoji ? 'locked-reaction' : '';
+      const displayCount = Math.max(0, count);
+      return `<button class="reaction-btn ${isActive} ${isLocked}" onclick="handleReaction('${quote.id}', '${emoji}')">${emoji} <span>${displayCount}</span></button>`;
+    }).join('');
+
+    let commentsHTML = '';
+    if (quote.comments && quote.comments.length > 0) {
+      commentsHTML = quote.comments.map(c => `<div class="single-comment">${c}</div>`).join('');
+    } else {
+      commentsHTML = `<p style="font-size: 0.8rem; color: #94a3b8; text-align: center; margin: 0;">No comments yet. Be the first!</p>`;
+    }
+
+    const quoteUrl = window.location.origin + window.location.pathname;
+    const shareText = `"${quote.text}" by ${quote.author} - Read more at Motivational Hub:`;
+
+    const shareHTML = `
+      <div class="share-bar">
+        <span class="share-label">Share:</span>
+        <a href="https://wa.me/?text=${encodeURIComponent(shareText + ' ' + quoteUrl)}" target="_blank" class="share-btn share-wa" title="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(quoteUrl)}" target="_blank" class="share-btn share-tw" title="Share on Twitter"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://t.me/share/url?url=${encodeURIComponent(quoteUrl)}&text=${encodeURIComponent(shareText)}" target="_blank" class="share-btn share-tg" title="Share on Telegram"><i class="fa-brands fa-telegram"></i></a>
+        <a href="sms:?&body=${encodeURIComponent(shareText + ' ' + quoteUrl)}" class="share-btn share-sms" title="Share via SMS"><i class="fa-solid fa-comment-sms"></i></a>
+      </div>`;
+
+    return `
+      <div class="quote-category">${quote.category}</div>
+      <div class="quote-text">"${quote.text}"</div>
+      <div class="quote-author">by ${quote.author}</div>
+      <div class="reaction-bar">
+        ${reactionsHTML}
+        <button class="comment-toggle" onclick="toggleComments('${quote.id}')">💬 Comments (${quote.comments ? quote.comments.length : 0})</button>
+      </div>
+      ${shareHTML}
+      <div class="comments-section" id="comments-${quote.id}">
+        <div class="comment-list">${commentsHTML}</div>
+        <div class="comment-input-box">
+          <input type="text" id="comment-input-${quote.id}" placeholder="Add a comment...">
+          <button onclick="addComment('${quote.id}')">Post</button>
+        </div>
+      </div>`;
+  }
+
+  function renderHomeQuotes() {
+    const container = document.getElementById('home-quotes-container');
+    container.innerHTML = '';
+    if (quotes.length === 0) {
+      container.innerHTML = '<p style="text-align:center; width: 100%; color: var(--text-light);">No quotes available yet. Check back soon!</p>';
+      return;
+    }
+    quotes.slice(0, 3).forEach(quote => {
+      const card = document.createElement('div');
+      card.className = 'quote-card';
+      card.innerHTML = createQuoteCardHTML(quote);
+      container.appendChild(card);
+    });
+  }  
+
+  async function generateQOTD() {
+    const qotdText = document.getElementById('qotd-text');
+    const qotdAuthor = document.getElementById('qotd-author');
+    
+    try {
+      const metaRef = doc(db, "settings", "qotd");
+      const snap = await getDoc(metaRef);
+      
+      if (snap.exists() && snap.data().quoteId) {
+        const data = snap.data();
+        const found = allQuotesQOTD.find(q => q.id === data.quoteId);
+        
+        if (found) {
+          qotdText.innerText = '"' + found.text + '"';
+          qotdAuthor.innerText = 'by ' + found.author;
+          return;
+        }
+      }
+      
+      if (allQuotesQOTD.length > 0) {
+        const q = allQuotesQOTD[0];
+        qotdText.innerText = '"' + q.text + '"';
+        qotdAuthor.innerText = 'by ' + q.author;
+      } else {
+        qotdText.innerText = 'No quotes available yet.';
+        qotdAuthor.innerText = '';
+      }
+    } catch (err) {
+      console.error("QOTD error:", err);
+      qotdText.innerText = 'Could not load quote of the day.';
+      qotdAuthor.innerText = '';
+    }
+  }
+
+  function filterQuotes(category, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    if (btn) btn.classList.add('active');
+    const container = document.getElementById('library-quotes-container');
+    container.innerHTML = '';
+    const filtered = category === 'All' ? quotes : quotes.filter(q => q.category === category);
+    if (filtered.length === 0) {
+      container.innerHTML = '<p style="text-align:center; width: 100%;">No quotes found in this category yet.</p>';
+      return;
+    }
+    filtered.forEach(quote => {
+      const card = document.createElement('div');
+      card.className = 'quote-card';
+      card.innerHTML = createQuoteCardHTML(quote);
+      container.appendChild(card);
+    });
+  }
+
+  async function handleReaction(id, emoji) {
+    const previousEmoji = localStorage.getItem('reacted_' + id);
+    if (previousEmoji === emoji) return;
+    const quoteCard = document.getElementById('comments-' + id)?.closest('.quote-card');
+    if (quoteCard) {
+      quoteCard.querySelectorAll('.reaction-btn').forEach(b => b.disabled = true);
+    }
+    const docRef = doc(db, "quotes", id);
+    try {
+      let updates = {};
+      if (previousEmoji) updates[`reactions.${previousEmoji}`] = increment(-1);
+      updates[`reactions.${emoji}`] = increment(1);
+      await updateDoc(docRef, updates);
+      localStorage.setItem('reacted_' + id, emoji);
+    } catch (e) {
+      console.error("Error updating reaction: ", e);
+    } finally {
+      if (quoteCard) {
+        quoteCard.querySelectorAll('.reaction-btn').forEach(b => b.disabled = false);
+      }
+    }
+  }
+
+  function toggleComments(id) {
+    const section = document.getElementById('comments-' + id);
+    if (section.style.display === 'flex') {
+      section.style.display = 'none';
+    } else {
+      section.style.display = 'flex';
+    }
+  }
+
+  async function addComment(id) {
+    const input = document.getElementById('comment-input-' + id);
+    const text = input.value.trim();
+    if (text) {
+      const docRef = doc(db, "quotes", id);
+      try {
+        await updateDoc(docRef, { comments: arrayUnion(text) });
+        input.value = '';
+        setTimeout(() => {
+          const section = document.getElementById('comments-' + id);
+          if (section) section.style.display = 'flex';
+        }, 500);
+      } catch (e) {
+        console.error("Error adding comment: ", e);
+        alert("Failed to post comment. Check your connection.");
+      }
+    }
+  }
+
+  // SECURE AUTHENTICATION
+  function loginAdmin() {
+    const email = document.getElementById('admin-email').value;
+    const pass = document.getElementById('admin-password').value;
+    
+    if (!email || !pass) {
+      alert("Please enter both email and password.");
+      return;
+    }
+
+    signInWithEmailAndPassword(auth, email, pass)
+      .then((userCredential) => {
+        document.getElementById('admin-login-view').style.display = 'none';
+        document.getElementById('admin-dashboard-view').style.display = 'block';
+        fetchFullDatabaseForAdminAndQOTD();
+      })
+      .catch((error) => {
+        console.error("Login error:", error);
+        alert("Access Denied: Incorrect email or password.");
+      });
+  }
+
+  function logoutAdmin() {
+    signOut(auth).then(() => {
+      document.getElementById('admin-email').value = '';
+      document.getElementById('admin-password').value = '';
+      document.getElementById('admin-login-view').style.display = 'block';
+      document.getElementById('admin-dashboard-view').style.display = 'none';
+    }).catch((error) => {
+      console.error("Logout error:", error);
+    });
+  }
+
+  // Check if user is already logged in on page load
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      document.getElementById('admin-login-view').style.display = 'none';
+      document.getElementById('admin-dashboard-view').style.display = 'block';
+      fetchFullDatabaseForAdminAndQOTD();
+    } else {
+      document.getElementById('admin-login-view').style.display = 'block';
+      document.getElementById('admin-dashboard-view').style.display = 'none';
+    }
+  });
+
+  async function addQuote() {
+    const text = document.getElementById('new-quote-text').value;
+    const author = document.getElementById('new-quote-author').value;
+    const category = document.getElementById('new-quote-category').value;
+    if (!text || !author) {
+      alert('Please fill in both the quote and the author.');
+      return;
+    }
+    try {
       await addDoc(quotesCollection, {
-        text: quote.text,
-        author: quote.author,
-        category: quote.category,
+        text: text,
+        author: author,
+        category: category,
         reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 },
         comments: [],
         timestamp: Date.now()
       });
+      document.getElementById('new-quote-text').value = '';
+      document.getElementById('new-quote-author').value = '';
+      alert('Quote published successfully! It is now live on the website for everyone.');
+      fetchFullDatabaseForAdminAndQOTD();
+    } catch (e) {
+      console.error("Error adding quote: ", e);
+      alert("Failed to publish. Check your internet connection.");
     }
-    console.log("Database seeded successfully!");
   }
-}
 
-function listenToDatabase() {
-  if (unsubscribe) unsubscribe();
-  const q = query(quotesCollection, orderBy("timestamp", "desc"), limit(currentLimit));
-  unsubscribe = onSnapshot(q, (snapshot) => {
-    quotes = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-    const loadMoreBtn = document.getElementById('load-more-container');
-    if (loadMoreBtn) {
-      loadMoreBtn.style.display = (snapshot.size < currentLimit) ? 'none' : 'block';
+  async function deleteQuote(id) {
+    if (confirm('Are you sure you want to delete this quote permanently?')) {
+      try {
+        await deleteDoc(doc(db, "quotes", id));
+        fetchFullDatabaseForAdminAndQOTD();
+      } catch (e) {
+        console.error("Error deleting quote: ", e);
+      }
     }
-    if (document.getElementById('page-home').classList.contains('active')) {
-      renderHomeQuotes();
-    }
-    if (document.getElementById('page-quotes').classList.contains('active')) {
-      const activeBtn = document.querySelector('.filter-btn.active');
-      const category = activeBtn ? activeBtn.innerText.replace('s', '').trim() : 'All';
-      filterQuotes(category === 'Inspiration' ? 'Inspiration' : category, activeBtn);
-    }
-  });
-}
+  }
 
-function loadMoreQuotes() {
-  currentLimit += 20;
-  listenToDatabase();
-}
+  async function resetAllReactions() {
+    if (confirm('Are you sure you want to reset all reaction counts to 0? This is perfect for clearing old test data.')) {
+      try {
+        for (const quote of allQuotesAdmin) {
+          const docRef = doc(db, "quotes", quote.id);
+          await updateDoc(docRef, {
+            reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 }
+          });
+          localStorage.removeItem('reacted_' + quote.id);
+        }
+        alert('All reactions and local memories have been reset to 0!');
+      } catch (e) {
+        console.error("Error resetting reactions: ", e);
+        alert("Failed to reset. Check your internet connection.");
+      }
+    }
+  }
 
-async function fetchFullDatabaseForAdminAndQOTD() {
-  const q = query(quotesCollection, orderBy("timestamp", "desc"));
-  const snapshot = await getDocs(q);
-  allQuotesAdmin = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-  if (document.getElementById('page-admin').classList.contains('active')) {
+  async function updateAdminView() {
+    const list = document.getElementById('admin-quotes-list');
+    list.innerHTML = '';
+    
+    if (allQuotesAdmin.length === 0) {
+      list.innerHTML = '<p style="text-align:center; color: var(--text-light);">No quotes available. Use the form above to publish your first quote.</p>';
+      return;
+    }
+
+    // --- 1. CALCULATE TOTALS BY CATEGORY ---
+    let totalInspiration = 0;
+    let totalWise = 0;
+    let totalProverb = 0;
+
+    allQuotesAdmin.forEach(q => {
+      if (q.category === 'Inspiration') totalInspiration++;
+      if (q.category === 'Wise Saying') totalWise++;
+      if (q.category === 'Proverb') totalProverb++;
+    });
+
+    // --- 2. BUILD STATS + FILTER BUTTONS ---
+    const statsHTML = `
+      <div style="margin-bottom: 25px; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+        
+        <div style="display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+          <div style="flex: 1; min-width: 100px;">
+            <h2 style="margin: 0; color: var(--primary); font-size: 2rem;">${allQuotesAdmin.length}</h2>
+            <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Total Quotes</p>
+          </div>
+          <div style="flex: 1; min-width: 100px;">
+            <h2 style="margin: 0; color: #f59e0b; font-size: 2rem;">${totalInspiration}</h2>
+            <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Inspiration</p>
+          </div>
+          <div style="flex: 1; min-width: 100px;">
+            <h2 style="margin: 0; color: #3b82f6; font-size: 2rem;">${totalWise}</h2>
+            <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Wise Sayings</p>
+          </div>
+          <div style="flex: 1; min-width: 100px;">
+            <h2 style="margin: 0; color: #10b981; font-size: 2rem;">${totalProverb}</h2>
+            <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Proverbs</p>
+          </div>
+        </div>
+
+        <div style="text-align: center; padding-top: 15px; border-top: 1px solid #e2e8f0;">
+          <p style="margin: 0 0 10px 0; font-size: 0.8rem; font-weight: bold; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px;">Filter / Group by Category</p>
+          <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+            <button onclick="setAdminFilter('All')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'All' ? 'background: var(--primary); color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">All</button>
+            <button onclick="setAdminFilter('Inspiration')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'Inspiration' ? 'background: #f59e0b; color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">Inspiration</button>
+            <button onclick="setAdminFilter('Wise Saying')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'Wise Saying' ? 'background: #3b82f6; color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">Wise Saying</button>
+            <button onclick="setAdminFilter('Proverb')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'Proverb' ? 'background: #10b981; color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">Proverb</button>
+          </div>
+        </div>
+
+      </div>
+    `;
+
+    list.innerHTML = statsHTML;
+
+    // --- 3. FETCH THE CURRENT QOTD ---
+    let currentQOTDId = null;
+    try {
+      const snap = await getDoc(doc(db, "settings", "qotd"));
+      if (snap.exists()) currentQOTDId = snap.data().quoteId;
+    } catch (e) {
+      console.error("Could not fetch QOTD status:", e);
+    }
+
+    // --- 4. DECIDE WHICH CATEGORIES TO SHOW ---
+    const categoriesToShow = adminFilter === 'All' 
+      ? ['Proverb', 'Wise Saying', 'Inspiration'] 
+      : [adminFilter];
+
+    // --- 5. RENDER GROUPED BY CATEGORY ---
+    categoriesToShow.forEach(cat => {
+      const group = allQuotesAdmin.filter(q => q.category === cat);
+      if (group.length === 0) return;
+
+      const heading = document.createElement('h3');
+      heading.style.cssText = 'margin: 25px 0 10px 0; padding: 8px 12px; background: var(--primary); color: white; border-radius: 8px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;';
+      heading.innerText = `${cat} (${group.length})`;
+      list.appendChild(heading);
+
+      group.forEach(quote => {
+        const isQOTD = quote.id === currentQOTDId;
+        const item = document.createElement('div');
+        item.style.cssText = `border-bottom: 1px solid #e2e8f0; padding: 15px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; ${isQOTD ? 'background: #f5f3ff; border-radius: 8px; padding: 15px;' : ''}`;
+        
+        item.innerHTML = `
+          <div style="flex: 1;">
+            <span style="font-size: 0.8rem; font-weight: bold; color: var(--accent); text-transform: uppercase;">${quote.category}</span>
+            ${isQOTD ? '<span style="background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-left: 8px; font-weight: bold;">★ CURRENT QOTD</span>' : ''}
+            <p style="font-size: 0.95rem; margin-bottom: 4px; font-weight: 500;">"${quote.text}"</p>
+            <b style="font-size: 0.85rem; color: var(--primary);">by ${quote.author}</b>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 6px;">
+            <button onclick="setAsQOTD('${quote.id}')" style="background: ${isQOTD ? '#10b981' : 'var(--primary)'}; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem; white-space: nowrap;">
+              ${isQOTD ? '✓ Currently QOTD' : '⭐ Set as QOTD'}
+            </button>
+            <button onclick="deleteQuote('${quote.id}')" style="background: #ef4444; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem;">Delete</button>
+          </div>
+        `;
+        list.appendChild(item);
+      });
+    });
+  }
+
+  function setAdminFilter(category) {
+    adminFilter = category;
     updateAdminView();
   }
-  allQuotesQOTD = [...allQuotesAdmin];
-  await generateQOTD();
-}
 
-async function init() {
-  await seedDatabase();
-  listenToDatabase();
-  await fetchFullDatabaseForAdminAndQOTD();
-}
-init();
-
-function navigate(pageId) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
-  document.getElementById('page-' + pageId).classList.add('active');
-  document.getElementById('nav-' + pageId).classList.add('active');
-
-  if (pageId === 'home') {
-    renderHomeQuotes();
-    generateQOTD();
-  }
-  if (pageId === 'quotes') {
-    listenToDatabase();
-    filterQuotes('All', document.querySelector('.filter-btn'));
-  }
-  if (pageId === 'admin') {
-    fetchFullDatabaseForAdminAndQOTD();
-  }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function createQuoteCardHTML(quote) {
-  const safeReactions = quote.reactions || { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 };
-  const userReaction = localStorage.getItem('reacted_' + quote.id);
-  const reactionsHTML = Object.entries(safeReactions).map(([emoji, count]) => {
-    const isActive = userReaction === emoji ? 'active-reaction' : '';
-    const isLocked = userReaction && userReaction !== emoji ? 'locked-reaction' : '';
-    const displayCount = Math.max(0, count);
-    return `<button class="reaction-btn ${isActive} ${isLocked}" onclick="handleReaction('${quote.id}', '${emoji}')">${emoji} <span>${displayCount}</span></button>`;
-  }).join('');
-
-  let commentsHTML = '';
-  if (quote.comments && quote.comments.length > 0) {
-    commentsHTML = quote.comments.map(c => `<div class="single-comment">${c}</div>`).join('');
-  } else {
-    commentsHTML = `<p style="font-size: 0.8rem; color: #94a3b8; text-align: center; margin: 0;">No comments yet. Be the first!</p>`;
-  }
-
-  const quoteUrl = window.location.origin + window.location.pathname;
-  const shareText = `"${quote.text}" by ${quote.author} - Read more at Motivational Hub:`;
-
-  const shareHTML = `
-    <div class="share-bar">
-      <span class="share-label">Share:</span>
-      <a href="https://wa.me/?text=${encodeURIComponent(shareText + ' ' + quoteUrl)}" target="_blank" class="share-btn share-wa" title="Share on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-      <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(quoteUrl)}" target="_blank" class="share-btn share-tw" title="Share on Twitter"><i class="fa-brands fa-twitter"></i></a>
-      <a href="https://t.me/share/url?url=${encodeURIComponent(quoteUrl)}&text=${encodeURIComponent(shareText)}" target="_blank" class="share-btn share-tg" title="Share on Telegram"><i class="fa-brands fa-telegram"></i></a>
-      <a href="sms:?&body=${encodeURIComponent(shareText + ' ' + quoteUrl)}" class="share-btn share-sms" title="Share via SMS"><i class="fa-solid fa-comment-sms"></i></a>
-    </div>`;
-
-  return `
-    <div class="quote-category">${quote.category}</div>
-    <div class="quote-text">"${quote.text}"</div>
-    <div class="quote-author">by ${quote.author}</div>
-    <div class="reaction-bar">
-      ${reactionsHTML}
-      <button class="comment-toggle" onclick="toggleComments('${quote.id}')">💬 Comments (${quote.comments ? quote.comments.length : 0})</button>
-    </div>
-    ${shareHTML}
-    <div class="comments-section" id="comments-${quote.id}">
-      <div class="comment-list">${commentsHTML}</div>
-      <div class="comment-input-box">
-        <input type="text" id="comment-input-${quote.id}" placeholder="Add a comment...">
-        <button onclick="addComment('${quote.id}')">Post</button>
-      </div>
-    </div>`;
-}
-
-function renderHomeQuotes() {
-  const container = document.getElementById('home-quotes-container');
-  container.innerHTML = '';
-  quotes.slice(0, 3).forEach(quote => {
-    const card = document.createElement('div');
-    card.className = 'quote-card';
-    card.innerHTML = createQuoteCardHTML(quote);
-    container.appendChild(card);
-  });
-}  
-
-async function generateQOTD() {
-  const qotdText = document.getElementById('qotd-text');
-  const qotdAuthor = document.getElementById('qotd-author');
-  
-  try {
-    const metaRef = doc(db, "settings", "qotd");
-    const snap = await getDoc(metaRef);
-    
-    if (snap.exists() && snap.data().quoteId) {
-      const data = snap.data();
-      const found = allQuotesQOTD.find(q => q.id === data.quoteId);
-      
-      if (found) {
-        qotdText.innerText = '"' + found.text + '"';
-        qotdAuthor.innerText = 'by ' + found.author;
-        return;
-      }
-    }
-    
-    if (allQuotesQOTD.length > 0) {
-      const q = allQuotesQOTD[0];
-      qotdText.innerText = '"' + q.text + '"';
-      qotdAuthor.innerText = 'by ' + q.author;
-    } else {
-      qotdText.innerText = 'No quotes available yet.';
-      qotdAuthor.innerText = '';
-    }
-  } catch (err) {
-    console.error("QOTD error:", err);
-    qotdText.innerText = 'Could not load quote of the day.';
-    qotdAuthor.innerText = '';
-  }
-}
-
-function filterQuotes(category, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  const container = document.getElementById('library-quotes-container');
-  container.innerHTML = '';
-  const filtered = category === 'All' ? quotes : quotes.filter(q => q.category === category);
-  if (filtered.length === 0) {
-    container.innerHTML = '<p style="text-align:center; width: 100%;">No quotes found in this category yet.</p>';
-    return;
-  }
-  filtered.forEach(quote => {
-    const card = document.createElement('div');
-    card.className = 'quote-card';
-    card.innerHTML = createQuoteCardHTML(quote);
-    container.appendChild(card);
-  });
-}
-
-async function handleReaction(id, emoji) {
-  const previousEmoji = localStorage.getItem('reacted_' + id);
-  if (previousEmoji === emoji) return;
-  const quoteCard = document.getElementById('comments-' + id)?.closest('.quote-card');
-  if (quoteCard) {
-    quoteCard.querySelectorAll('.reaction-btn').forEach(b => b.disabled = true);
-  }
-  const docRef = doc(db, "quotes", id);
-  try {
-    let updates = {};
-    if (previousEmoji) updates[`reactions.${previousEmoji}`] = increment(-1);
-    updates[`reactions.${emoji}`] = increment(1);
-    await updateDoc(docRef, updates);
-    localStorage.setItem('reacted_' + id, emoji);
-  } catch (e) {
-    console.error("Error updating reaction: ", e);
-  } finally {
-    if (quoteCard) {
-      quoteCard.querySelectorAll('.reaction-btn').forEach(b => b.disabled = false);
-    }
-  }
-}
-
-function toggleComments(id) {
-  const section = document.getElementById('comments-' + id);
-  if (section.style.display === 'flex') {
-    section.style.display = 'none';
-  } else {
-    section.style.display = 'flex';
-  }
-}
-
-async function addComment(id) {
-  const input = document.getElementById('comment-input-' + id);
-  const text = input.value.trim();
-  if (text) {
-    const docRef = doc(db, "quotes", id);
+  async function setAsQOTD(id) {
     try {
-      await updateDoc(docRef, { comments: arrayUnion(text) });
-      input.value = '';
-      setTimeout(() => {
-        const section = document.getElementById('comments-' + id);
-        if (section) section.style.display = 'flex';
-      }, 500);
-    } catch (e) {
-      console.error("Error adding comment: ", e);
-      alert("Failed to post comment. Check your connection.");
-    }
-  }
-}
-
-// SECURE AUTHENTICATION
-function loginAdmin() {
-  const email = document.getElementById('admin-email').value;
-  const pass = document.getElementById('admin-password').value;
-  
-  if (!email || !pass) {
-    alert("Please enter both email and password.");
-    return;
-  }
-
-  signInWithEmailAndPassword(auth, email, pass)
-    .then((userCredential) => {
-      document.getElementById('admin-login-view').style.display = 'none';
-      document.getElementById('admin-dashboard-view').style.display = 'block';
-      fetchFullDatabaseForAdminAndQOTD();
-    })
-    .catch((error) => {
-      console.error("Login error:", error);
-      alert("Access Denied: Incorrect email or password.");
-    });
-}
-
-function logoutAdmin() {
-  signOut(auth).then(() => {
-    document.getElementById('admin-email').value = '';
-    document.getElementById('admin-password').value = '';
-    document.getElementById('admin-login-view').style.display = 'block';
-    document.getElementById('admin-dashboard-view').style.display = 'none';
-  }).catch((error) => {
-    console.error("Logout error:", error);
-  });
-}
-
-// Check if user is already logged in on page load
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    document.getElementById('admin-login-view').style.display = 'none';
-    document.getElementById('admin-dashboard-view').style.display = 'block';
-    fetchFullDatabaseForAdminAndQOTD();
-  } else {
-    document.getElementById('admin-login-view').style.display = 'block';
-    document.getElementById('admin-dashboard-view').style.display = 'none';
-  }
-});
-
-async function addQuote() {
-  const text = document.getElementById('new-quote-text').value;
-  const author = document.getElementById('new-quote-author').value;
-  const category = document.getElementById('new-quote-category').value;
-  if (!text || !author) {
-    alert('Please fill in both the quote and the author.');
-    return;
-  }
-  try {
-    await addDoc(quotesCollection, {
-      text: text,
-      author: author,
-      category: category,
-      reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 },
-      comments: [],
-      timestamp: Date.now()
-    });
-    document.getElementById('new-quote-text').value = '';
-    document.getElementById('new-quote-author').value = '';
-    alert('Quote published successfully! It is now live on the website for everyone.');
-    fetchFullDatabaseForAdminAndQOTD();
-  } catch (e) {
-    console.error("Error adding quote: ", e);
-    alert("Failed to publish. Check your internet connection.");
-  }
-}
-
-async function deleteQuote(id) {
-  if (confirm('Are you sure you want to delete this quote permanently?')) {
-    try {
-      await deleteDoc(doc(db, "quotes", id));
-      fetchFullDatabaseForAdminAndQOTD();
-    } catch (e) {
-      console.error("Error deleting quote: ", e);
-    }
-  }
-}
-
-async function resetAllReactions() {
-  if (confirm('Are you sure you want to reset all reaction counts to 0? This is perfect for clearing old test data.')) {
-    try {
-      for (const quote of allQuotesAdmin) {
-        const docRef = doc(db, "quotes", quote.id);
-        await updateDoc(docRef, {
-          reactions: { "👍": 0, "❤": 0, "🤌": 0, "💯": 0, "👎": 0 }
-        });
-        localStorage.removeItem('reacted_' + quote.id);
-      }
-      alert('All reactions and local memories have been reset to 0!');
-    } catch (e) {
-      console.error("Error resetting reactions: ", e);
-      alert("Failed to reset. Check your internet connection.");
-    }
-  }
-}
-
-async function updateAdminView() {
-  const list = document.getElementById('admin-quotes-list');
-  list.innerHTML = '';
-  
-  if (allQuotesAdmin.length === 0) {
-    list.innerHTML = '<p>No quotes available.</p>';
-    return;
-  }
-
-  // --- 1. CALCULATE TOTALS BY CATEGORY ---
-  let totalInspiration = 0;
-  let totalWise = 0;
-  let totalProverb = 0;
-
-  allQuotesAdmin.forEach(q => {
-    if (q.category === 'Inspiration') totalInspiration++;
-    if (q.category === 'Wise Saying') totalWise++;
-    if (q.category === 'Proverb') totalProverb++;
-  });
-
-  // --- 2. BUILD STATS + FILTER BUTTONS ---
-  const statsHTML = `
-    <div style="margin-bottom: 25px; background: #f8fafc; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0;">
+      const metaRef = doc(db, "settings", "qotd");
+      const todayKey = new Date().toISOString().slice(0, 10);
       
-      <div style="display: flex; justify-content: space-around; text-align: center; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
-        <div style="flex: 1; min-width: 100px;">
-          <h2 style="margin: 0; color: var(--primary); font-size: 2rem;">${allQuotesAdmin.length}</h2>
-          <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Total Quotes</p>
-        </div>
-        <div style="flex: 1; min-width: 100px;">
-          <h2 style="margin: 0; color: #f59e0b; font-size: 2rem;">${totalInspiration}</h2>
-          <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Inspiration</p>
-        </div>
-        <div style="flex: 1; min-width: 100px;">
-          <h2 style="margin: 0; color: #3b82f6; font-size: 2rem;">${totalWise}</h2>
-          <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Wise Sayings</p>
-        </div>
-        <div style="flex: 1; min-width: 100px;">
-          <h2 style="margin: 0; color: #10b981; font-size: 2rem;">${totalProverb}</h2>
-          <p style="margin: 0; font-size: 0.85rem; font-weight: bold; color: var(--text-light); text-transform: uppercase;">Proverbs</p>
-        </div>
-      </div>
-
-      <div style="text-align: center; padding-top: 15px; border-top: 1px solid #e2e8f0;">
-        <p style="margin: 0 0 10px 0; font-size: 0.8rem; font-weight: bold; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px;">Filter / Group by Category</p>
-        <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
-          <button onclick="setAdminFilter('All')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'All' ? 'background: var(--primary); color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">All</button>
-          <button onclick="setAdminFilter('Inspiration')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'Inspiration' ? 'background: #f59e0b; color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">Inspiration</button>
-          <button onclick="setAdminFilter('Wise Saying')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'Wise Saying' ? 'background: #3b82f6; color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">Wise Saying</button>
-          <button onclick="setAdminFilter('Proverb')" style="padding: 6px 16px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.8rem; ${adminFilter === 'Proverb' ? 'background: #10b981; color: white; border: none;' : 'background: white; color: var(--text); border: 1px solid #cbd5e1;'}">Proverb</button>
-        </div>
-      </div>
-
-    </div>
-  `;
-
-  list.innerHTML = statsHTML;
-
-  // --- 3. FETCH THE CURRENT QOTD ---
-  let currentQOTDId = null;
-  try {
-    const snap = await getDoc(doc(db, "settings", "qotd"));
-    if (snap.exists()) currentQOTDId = snap.data().quoteId;
-  } catch (e) {
-    console.error("Could not fetch QOTD status:", e);
-  }
-
-  // --- 4. DECIDE WHICH CATEGORIES TO SHOW ---
-  const categoriesToShow = adminFilter === 'All' 
-    ? ['Proverb', 'Wise Saying', 'Inspiration'] 
-    : [adminFilter];
-
-  // --- 5. RENDER GROUPED BY CATEGORY ---
-  categoriesToShow.forEach(cat => {
-    const group = allQuotesAdmin.filter(q => q.category === cat);
-    if (group.length === 0) return;
-
-    const heading = document.createElement('h3');
-    heading.style.cssText = 'margin: 25px 0 10px 0; padding: 8px 12px; background: var(--primary); color: white; border-radius: 8px; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px;';
-    heading.innerText = `${cat} (${group.length})`;
-    list.appendChild(heading);
-
-    group.forEach(quote => {
-      const isQOTD = quote.id === currentQOTDId;
-      const item = document.createElement('div');
-      item.style.cssText = `border-bottom: 1px solid #e2e8f0; padding: 15px 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; ${isQOTD ? 'background: #f5f3ff; border-radius: 8px; padding: 15px;' : ''}`;
+      await setDoc(metaRef, {
+        quoteId: id,
+        date: todayKey,
+        setAt: Date.now()
+      });
       
-      item.innerHTML = `
-        <div style="flex: 1;">
-          <span style="font-size: 0.8rem; font-weight: bold; color: var(--accent); text-transform: uppercase;">${quote.category}</span>
-          ${isQOTD ? '<span style="background: var(--primary); color: white; font-size: 0.7rem; padding: 2px 8px; border-radius: 10px; margin-left: 8px; font-weight: bold;">★ CURRENT QOTD</span>' : ''}
-          <p style="font-size: 0.95rem; margin-bottom: 4px; font-weight: 500;">"${quote.text}"</p>
-          <b style="font-size: 0.85rem; color: var(--primary);">by ${quote.author}</b>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 6px;">
-          <button onclick="setAsQOTD('${quote.id}')" style="background: ${isQOTD ? '#10b981' : 'var(--primary)'}; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem; white-space: nowrap;">
-            ${isQOTD ? '✓ Currently QOTD' : '⭐ Set as QOTD'}
-          </button>
-          <button onclick="deleteQuote('${quote.id}')" style="background: #ef4444; color: white; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.8rem;">Delete</button>
-        </div>
-      `;
-      list.appendChild(item);
-    });
-  });
-}
-
-function setAdminFilter(category) {
-  adminFilter = category;
-  updateAdminView();
-}
-
-async function setAsQOTD(id) {
-  try {
-    const metaRef = doc(db, "settings", "qotd");
-    const todayKey = new Date().toISOString().slice(0, 10);
-    
-    await setDoc(metaRef, {
-      quoteId: id,
-      date: todayKey,
-      setAt: Date.now()
-    });
-    
-    await generateQOTD();
-    await updateAdminView();
-    
-    alert('✅ Quote of the Day updated! It will show on the homepage now.');
-  } catch (e) {
-    console.error("Error setting QOTD: ", e);
-    alert("Failed to set Quote of the Day. Check your Firestore rules allow writes to 'settings'.");
+      await generateQOTD();
+      await updateAdminView();
+      
+      alert('✅ Quote of the Day updated! It will show on the homepage now.');
+    } catch (e) {
+      console.error("Error setting QOTD: ", e);
+      alert("Failed to set Quote of the Day. Check your Firestore rules allow writes to 'settings'.");
+    }
   }
-}
 
-window.navigate = navigate;
-window.handleReaction = handleReaction;
-window.toggleComments = toggleComments;
-window.addComment = addComment;
-window.filterQuotes = filterQuotes;
-window.loadMoreQuotes = loadMoreQuotes;
-window.loginAdmin = loginAdmin;
-window.logoutAdmin = logoutAdmin;
-window.addQuote = addQuote;
-window.deleteQuote = deleteQuote;
-window.resetAllReactions = resetAllReactions;
-window.setAsQOTD = setAsQOTD;
-window.setAdminFilter = setAdminFilter;
+  window.navigate = navigate;
+  window.handleReaction = handleReaction;
+  window.toggleComments = toggleComments;
+  window.addComment = addComment;
+  window.filterQuotes = filterQuotes;
+  window.loadMoreQuotes = loadMoreQuotes;
+  window.loginAdmin = loginAdmin;
+  window.logoutAdmin = logoutAdmin;
+  window.addQuote = addQuote;
+  window.deleteQuote = deleteQuote;
+  window.resetAllReactions = resetAllReactions;
+  window.setAsQOTD = setAsQOTD;
+  window.setAdminFilter = setAdminFilter;
 </script>
 </body>
   </html>
